@@ -381,7 +381,14 @@
   ],
   "origin": "library",
   "checkedAt": "2026-12-23",
-  "attempts": [],
+  "attempts": [
+    {
+      "what": "Sent a made-up client to www.linkedin.com/oauth/v2/accessToken",
+      "result": "HTTP 401, \"invalid_request: Unable to retrieve access token: authorization code not found\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
+    }
+  ],
   "sources": [
     {
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",

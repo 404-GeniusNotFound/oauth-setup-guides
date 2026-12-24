@@ -74,7 +74,7 @@ export const Guide = guideShape(Evidence).extend({
   slug: z.string(),
   origin: z.enum(["library", "live"]),
   checkedAt: z.string(),
-  attempts: z.array(z.object({ what: z.string(), result: z.string(), date: z.string() })).default([]),
+  attempts: z.array(z.object({ what: z.string(), result: z.string(), date: z.string(), confirms: z.enum(["tokenUrl"]).optional() })).default([]),
   sources: z.array(z.object({ url: z.string(), title: z.string() })).default([]),
   audit: z.object({ checked: z.number(), downgraded: z.array(z.string()) }).default({ checked: 0, downgraded: [] }),
 });

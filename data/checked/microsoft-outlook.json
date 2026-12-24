@@ -275,7 +275,14 @@
   "slug": "microsoft-outlook",
   "origin": "live",
   "checkedAt": "2026-12-23",
-  "attempts": [],
+  "attempts": [
+    {
+      "what": "Sent a made-up client to login.microsoftonline.com/common/oauth2/v2.0/token",
+      "result": "HTTP 400, \"invalid_grant: AADSTS9002313: Invalid request. Request is malformed or invalid.\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
+    }
+  ],
   "sources": [
     {
       "url": "https://docs.composio.dev/toolkits/outlook.md",

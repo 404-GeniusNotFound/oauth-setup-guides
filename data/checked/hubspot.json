@@ -1,0 +1,329 @@
+{
+  "app": "HubSpot",
+  "website": "https://developers.hubspot.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+        "quote": "If you plan to distribute your app to multiple accounts (either through listing on the HubSpot Marketplace or by managing specific authorized accounts), your app must be built using OAuth authentication."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can install your app directly in a developer test account immediately. To let the general public connect, you must submit your app for review, which takes 10 business days for the initial review.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth available",
+    "evidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "No quote was given. Composio toolkit page indicates Composio-managed OAuth is available."
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 30,
+      "max": 60
+    },
+    "wait": "10 business days for initial review",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "quote": "Once you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business days."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "You can install your app directly in a developer test account or private distribution without marketplace review.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "If you’re still planning on testing your app out before getting it ready for a production setting, it’s recommended you start by installing it in a developer test account."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "no",
+      "detail": "Private distribution allows installing your app in up to 10 accounts at a time without public marketplace listing.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+            "quote": "private: used if you only want to install your app in a specific set of allowlisted accounts. If you choose this option, you can install your app in a maximum of 10 accounts at a time."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "yes",
+      "detail": "Listing on the HubSpot Marketplace requires submitting your app for manual review by the HubSpot Ecosystem Quality team.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and will be rejected if they do not meet the criteria outlined below."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "app_review",
+      "detail": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and require meeting minimum requirements like active installs.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and will be rejected if they do not meet the criteria outlined below."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://developers.hubspot.com/get-started",
+    "authorizeUrl": "https://app.hubspot.com/oauth/authorize",
+    "tokenUrl": "https://api.hubapi.com/oauth/2026-09/token",
+    "scopes": "crm.objects.contacts.read, crm.objects.contacts.write",
+    "tokens": "Access tokens expire after 30 minutes. Refresh tokens are long-term credentials used to generate new access tokens.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+          "quote": "const authorizationUrl =\n'https://app.hubspot.com/oauth/authorize'"
+        },
+        {
+          "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+          "quote": "To get OAuth access and refresh tokens, make a URL-form encoded POST request to /oauth/2026-09/token."
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+          "quote": "requiredScopes\": [\"crm.objects.contacts.read\", \"crm.objects.contacts.write\""
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+          "quote": "Access token: your app’s authentication credential used for every API request made on behalf of the user and the account where they installed your app. This token is provided as a Bearer token in the request, and expires after 30 minutes."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create a developer account",
+      "detail": "Create a developer account in the HubSpot developer portal.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "To create an app on the latest version of the developer platform, you’ll need to install the HubSpot CLI and authenticate it with your account using the hs account auth command."
+          }
+        ],
+        "note": "Not stated by the source: Missing mention of the developer portal."
+      }
+    },
+    {
+      "title": "Create project and configure app",
+      "detail": "Run hs project create and configure app distribution and authentication settings in app-hsmeta.json.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "Run the command below in your terminal to create a new project with a boilerplate template to get you started. hs project create"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure redirect URIs and scopes",
+      "detail": "Add valid redirect URLs and required scopes in the app configuration file.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "Add one or more valid redirect URLs to the app-hsmeta.json file based on your local (or another non-production) OAuth server configuration."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Upload project and retrieve credentials",
+      "detail": "Upload your project using hs project upload and copy the Client ID and Client Secret from your app settings.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "After you’ve updated your app and feature schemas, run the hs project upload CLI command to upload your project to your HubSpot account and automatically trigger a new build."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test app installation",
+      "detail": "Install your app in a developer test account and authorize app permissions.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+            "quote": "If you’re still planning on testing your app out before getting it ready for a production setting, it’s recommended you start by installing it in a developer test account."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Submit app listing for review",
+      "detail": "Meet minimum marketplace requirements and submit your app listing for review by the HubSpot Ecosystem Quality team.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "Once you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business days."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Private distribution account limit",
+      "detail": "If you choose private distribution, you can install your app in a maximum of 10 accounts at a time.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+            "quote": "private: used if you only want to install your app in a specific set of allowlisted accounts. If you choose this option, you can install your app in a maximum of 10 accounts at a time."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Active installs requirement for marketplace",
+      "detail": "Your app must have at least three active, unique installs showing successful app activity within the past 30 days before marketplace listing.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "your app must have at least three active, unique installs."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Single submission limit",
+      "detail": "You can only submit one app at a time for approval.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "you can only submit one app at a time for approval. Any additional apps submitted while the initial app is being processed will automatically be rejected."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [],
+  "slug": "hubspot",
+  "origin": "live",
+  "checkedAt": "2026-12-24",
+  "attempts": [
+    {
+      "what": "Sent a made-up client to api.hubapi.com/oauth/2026-09/token",
+      "result": "HTTP 400, \"invalid_request: missing or unknown auth code\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/hubspot.md",
+      "title": "HubSpot"
+    },
+    {
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+      "title": "Authentication overview - HubSpot docs"
+    },
+    {
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "title": "Create a new app using the CLI - HubSpot docs"
+    },
+    {
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "title": "App listing requirements in the HubSpot Marketplace - HubSpot docs"
+    },
+    {
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/agent-tool-listing-requirements",
+      "title": "Agent tool listing requirements - HubSpot docs"
+    },
+    {
+      "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+      "title": "Manage OAuth access tokens with the 2026-09 API - HubSpot docs"
+    }
+  ],
+  "audit": {
+    "checked": 19,
+    "downgraded": [
+      "shortcut: No quote was given.",
+      "paths.1: No approval step was found, but no quote says that none is needed."
+    ],
+    "rejectedQuotes": [],
+    "repairedQuotes": []
+  }
+}

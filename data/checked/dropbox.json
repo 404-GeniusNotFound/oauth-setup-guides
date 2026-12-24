@@ -301,7 +301,14 @@
   "slug": "dropbox",
   "origin": "live",
   "checkedAt": "2026-12-24",
-  "attempts": [],
+  "attempts": [
+    {
+      "what": "Sent a made-up client to api.dropboxapi.com/oauth2/token",
+      "result": "HTTP 400, \"invalid_client: Invalid client_id or client_secret\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
+    }
+  ],
   "sources": [
     {
       "url": "https://docs.composio.dev/toolkits/dropbox.md",

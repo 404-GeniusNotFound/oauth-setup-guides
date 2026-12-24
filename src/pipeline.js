@@ -3,6 +3,7 @@ import { GoogleGenAI, ApiError } from "@google/genai";
 import { z } from "zod";
 import { DraftGuide, claims } from "./schema.js";
 import { verifyQuotes, checkApproval, checkConsole, checkNotes, checkStrength, completeEndpoints, applyCritic, passage, pageFor, termsOnPage, wordsElsewhere, sectionOf, statesLifetime, statesAuthorizeUrl, statesReviewTime } from "./verify.js";
+import { probeToken } from "./probe.js";
 import { readPage } from "./reader.js";
 import { findDocs, toolkitNames } from "./search.js";
 import { slugify } from "./store.js";
@@ -206,7 +207,7 @@ export async function auditGuide(guide, pages, client = newClients()) {
 
 export { APPROVAL_PAGE };
 
-export async function generate(input, onProgress = () => {}, { client = newClients(), read = readPage, waits } = {}) {
+export async function generate(input, onProgress = () => {}, { client = newClients(), read = readPage, waits, probe = probeToken } = {}) {
   const abortSignal = AbortSignal.timeout(TIME_LIMIT_MS);
   const onWait = (ms) => onProgress("wait", `The AI service is busy. Trying again in ${Math.ceil(ms / 1000)} seconds`);
   const { call, callJson, usage } = caller(client, abortSignal, { waits, onWait });
@@ -320,6 +321,10 @@ ${leads.map((l) => `${l.title} ${l.url}`.trim()).join("\n") || "none"}`),
   const facts = claims(guide).filter((c) => c.evidence.status === "sourced").map((c) => c.text);
   const { verdict } = await callJson([user(JSON.stringify({ app: guide.app, publicReviewWait: guide.time.wait, facts }))], Headline, HEADLINE, think("LOW"));
   guide.verdict = verdict;
+  // Code tries the provider itself, so the model never gets to say that something was tested.
+  onProgress("try", "Trying the token URL with a made-up client");
+  const attempt = await probe(guide, { signal: abortSignal });
+  if (attempt) onProgress("try", "The provider answered; adding the result to the guide");
   console.error(`Tokens for "${guide.app}": ${JSON.stringify(usage)}`);
 
   return {
@@ -327,7 +332,7 @@ ${leads.map((l) => `${l.title} ${l.url}`.trim()).join("\n") || "none"}`),
     slug: slugify(/\./.test(input) ? input : guide.app) || slugify(input),
     origin: "live",
     checkedAt: new Date().toISOString().slice(0, 10),
-    attempts: [],
+    attempts: attempt ? [attempt] : [],
     sources: pages.map(({ url, title }) => ({ url, title })),
     audit,
   };

@@ -132,10 +132,14 @@ export function createApp({ generate = realGenerate, perHour = 5, perDay = 5, tr
         const job = jobs.get(run[1]);
         return job ? html(res, 200, views.run(run[1], job.input)) : html(res, 404, views.missing("", enabled()));
       }
-      const guide = p.match(/^\/g\/([a-z0-9-]+)(\.json)?$/);
+      const guide = p.match(/^\/g\/([a-z0-9-]+)(\.json|\.md)?$/);
       if (guide) {
         const g = store.get(guide[1]);
         if (!g) return html(res, 404, views.missing(guide[1], enabled()));
+        if (guide[2] === ".md") {
+          res.writeHead(200, { "content-type": "text/markdown; charset=utf-8", "x-content-type-options": "nosniff" });
+          return res.end(views.markdown(g));
+        }
         return guide[2] ? json(res, 200, g) : html(res, 200, views.guide(g));
       }
       const file = p.match(/^\/([\w-]+\.(?:css|js|svg))$/);

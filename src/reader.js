@@ -82,3 +82,25 @@ export async function readPage(raw, signal) {
   }
   throw new Error("Too many redirects");
 }
+
+/** POST a form to a public address, under the same address rules. Returns {status, body}. */
+export async function postForm(raw, form, signal) {
+  let url = assertAllowed(raw);
+  const limit = AbortSignal.any([AbortSignal.timeout(10_000), ...(signal ? [signal] : [])]);
+  for (let hop = 0; hop < 3; hop++) {
+    const r = await fetch(url, { dispatcher, method: "POST", redirect: "manual", signal: limit, headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded", "user-agent": "oauth-setup-guides" }, body: new URLSearchParams(form).toString() });
+    if ((r.status === 307 || r.status === 308) && r.headers.get("location")) {
+      await r.body?.cancel();
+      url = assertAllowed(new URL(r.headers.get("location"), url));
+      continue;
+    }
+    const chunks = [];
+    let size = 0;
+    for await (const c of r.body ?? []) {
+      chunks.push(c);
+      if ((size += c.length) > 100_000) throw new Error("Answer too large");
+    }
+    return { status: r.status, body: Buffer.concat(chunks).toString("utf8") };
+  }
+  throw new Error("Too many redirects");
+}

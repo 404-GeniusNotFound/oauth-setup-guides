@@ -13,6 +13,7 @@
     "generate": "node scripts/generate.js",
     "dev-run": "node scripts/dev-run.js",
     "review:library": "node scripts/review-library.js",
+    "probe": "node scripts/probe.js",
     "check:library": "node scripts/check-library.js"
   },
   "dependencies": {

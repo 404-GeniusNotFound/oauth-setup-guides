@@ -26,6 +26,20 @@ Run with real Gemini models on apps outside the library: Google Calendar, YouTub
 | `oauth2.googleapis.com/token` with a made-up client | 401 `invalid_client`, "The OAuth client was not found." | The token URL is right, and what a wrong client ID looks like |
 | Gmail API discovery document | 12 scopes that Google's scope guide does not list | Their review level is unknown, so the guide warns about them |
 
+On December 24, 2026 the app's own check (`npm run probe`) sent a made-up client to the token URL of every shipped guide that has one.
+
+| Provider | Answer |
+| --- | --- |
+| Gmail, Notion, Zoom, Dropbox | `invalid_client` |
+| LinkedIn | `invalid_request`, authorization code not found |
+| Microsoft Outlook | `invalid_grant`, malformed request |
+| Discord | 400, the client ID has the wrong format |
+| HubSpot | `invalid_request`, unknown auth code |
+| Calendly | `invalid_request`, missing `code_verifier`. This confirms that PKCE is required |
+| GitHub, Raindrop.io | No OAuth error came back, so it proves nothing and the guides do not say Tested |
+
+This shows that the addresses are live OAuth endpoints. It does not test a real app, a login or a review.
+
 ## Corrected by the sources
 
 | Common belief | What the source says |
@@ -48,7 +62,7 @@ Run with real Gemini models on apps outside the library: Google Calendar, YouTub
 
 ## Who did the live-guide checks
 
-Claude Code compared each of the five live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. Dropbox's first guide is the only one here that shows an unprepared result from a nearly final version.
+Claude Code compared each of the six live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. The first Dropbox and HubSpot guides are the ones that show an unprepared result from a nearly final version.
 
 ## Live guide compared with the docs: Calendly, December 23, 2026
 
@@ -116,6 +130,17 @@ Run with no preparation, to see what a reviewer would get. Same model.
 | Final guide | Both are right, along with four-hour access tokens, the name rules and the Composio shortcut |
 
 What changed: half an address is completed from a page that prints it in full, or left out, and the app opens a support or review page if no page read says how long a review takes. The model does not choose the same pages every time, so two runs for one app can differ.
+
+## Live guide compared with the docs: HubSpot, December 24, 2026
+
+Run with no preparation. Same model.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | Right about the listing review within 10 business days, three active installs before listing, the 10-account limit for private apps, 30-minute access tokens and the dated token URL. Two mistakes: it listed "does HubSpot review apps?" as unknown although it had answered that, and its console link was a docs page |
+| Final guide | Both are fixed and the rest still matches |
+
+The final guide calls the Composio shortcut uncertain because the model gave no quote for it, though the toolkit page says that managed OAuth is available.
 
 ## Could not verify
 

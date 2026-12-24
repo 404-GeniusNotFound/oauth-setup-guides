@@ -474,14 +474,15 @@
       "date": "2026-12-23"
     },
     {
-      "what": "Sent a made-up client to oauth2.googleapis.com/token",
-      "result": "HTTP 401, invalid_client, 'The OAuth client was not found.' Confirms the token URL, and shows the error a wrong client ID gives.",
-      "date": "2026-12-23"
-    },
-    {
       "what": "Read the Gmail API discovery document and compared scopes",
       "result": "12 scopes in the API are missing from the published scope guide, so their review level is unknown.",
       "date": "2026-12-23"
+    },
+    {
+      "what": "Sent a made-up client to oauth2.googleapis.com/token",
+      "result": "HTTP 401, \"invalid_client: The OAuth client was not found.\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
     }
   ],
   "origin": "library",

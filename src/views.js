@@ -76,14 +76,48 @@ ${e.quotes.map((q) => `${q.quote ? `<blockquote>${esc(q.quote)}</blockquote>` : 
 
 const OWNER = { agent: "Agent can do it", together: "Agent prepares, you approve", you: "You do this" };
 
+/** A message for the provider when the docs leave something open. */
+export const supportMessage = (g) => `Hello,
+
+We are building an app that connects to ${g.app} accounts with OAuth. We could not find the answers to these in your documentation:
+
+${g.openQuestions.map((q, i) => `${i + 1}. ${q}`).join("\n")}
+
+Could you answer these, or point us to the right page?
+
+Thank you`;
+
+/** The guide as Markdown, for a coding agent or a ticket. Says who does each step and how far to trust each claim. */
+export const markdown = (g) => {
+  const d = difficulty(g);
+  const s = g.setup;
+  const src = (e) => `[${e.status}${e.quotes[0] ? `: ${e.quotes[0].url}` : ""}]`;
+  const tried = g.attempts.map((a) => `- ${a.date}: ${a.what}. ${a.result}`);
+  const part = (title, lines) => (lines.length ? `## ${title}\n\n${lines.join("\n")}\n` : "");
+  return [
+    `# ${g.app}: OAuth setup\n\n${g.verdict}\n`,
+    `- Difficulty: ${d.score ? `${d.score} of 5, ` : ""}${d.label}\n- Hands-on time: ${mins(g.time.handsOnMinutes)} (estimate)\n- Approval wait for the general public: ${g.time.wait}\n- Checked: ${g.checkedAt}\n`,
+    "For the agent: do the steps marked AGENT. Prepare the ones marked TOGETHER, then stop for approval. Leave the ones marked PERSON to a person, and never ask for a secret in chat. Confirm anything marked uncertain before relying on it.\n",
+    part("Can you skip this?", [`${g.shortcut.detail} ${src(g.shortcut.evidence)}`]),
+    part("Approval", g.paths.map((p) => `- ${p.audience}: ${p.detail} ${src(p.evidence)}`)),
+    part("Hurdles before the general public", g.gates.map((x) => `- ${GATES[x.kind].label}: ${x.detail} ${src(x.evidence)}`)),
+    part("Steps", g.steps.map((x, i) => `${i + 1}. [ ] ${{ agent: "AGENT", together: "TOGETHER", you: "PERSON" }[x.owner]}: ${x.title}. ${x.detail} ${src(x.evidence)}`)),
+    part("Setup details", [["Console", s.consoleUrl], ["Authorize URL", s.authorizeUrl], ["Token URL", s.tokenUrl && `${s.tokenUrl} ${src(s.endpointsEvidence)}`], ["Scopes", s.scopes && `${s.scopes} ${src(s.scopesEvidence)}`], ["Tokens", s.tokens && `${s.tokens} ${src(s.tokensEvidence)}`]].filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`)),
+    part("What catches people out", g.nuances.map((x) => `- ${x.title}: ${x.detail} ${src(x.evidence)}`)),
+    part("Still unknown", g.openQuestions.map((q) => `- ${q}`)),
+    part("Tried against the provider", tried),
+  ].filter(Boolean).join("\n");
+};
+
 export const guide = (g) => {
   const d = difficulty(g);
   const count = (o) => g.steps.filter((s) => s.owner === o).length;
   const s = g.setup;
+  const tried = g.attempts.find((a) => a.confirms === "tokenUrl");
   const fields = [
     ["Developer console", s.consoleUrl && link(s.consoleUrl)],
     ["Authorize URL", s.authorizeUrl && `<code>${esc(s.authorizeUrl)}</code>`],
-    ["Token URL", s.tokenUrl && `<code>${esc(s.tokenUrl)}</code>${evidence(s.endpointsEvidence)}`],
+    ["Token URL", s.tokenUrl && `<code>${esc(s.tokenUrl)}</code>${evidence(s.endpointsEvidence)}${tried ? evidence({ status: "tested", quotes: [], note: `${tried.what}: ${tried.result}` }) : ""}`],
     ["Scopes", s.scopes && esc(s.scopes) + evidence(s.scopesEvidence)],
     ["Tokens", s.tokens && esc(s.tokens) + evidence(s.tokensEvidence)],
   ].filter(([, v]) => v);
@@ -95,7 +129,7 @@ export const guide = (g) => {
 <div><h2>Your time</h2><p class="big">${mins(g.time.handsOnMinutes)}</p><p class="level">Our estimate</p></div>
 <div><h2>Approval wait</h2><p class="big">${esc(g.time.wait)}</p><p class="level">For the general public</p>${evidence(g.time.waitEvidence)}</div></div>
 ${d.parts.length ? `<p class="sum">Difficulty: 1 to start${d.parts.map((p) => `, +${p.weight} ${esc(p.label.toLowerCase())}${p.unsure ? " (uncertain)" : ""}`).join("")}${d.score === 5 ? ". Capped at 5" : ""}.</p>` : ""}
-<div class="actions"><button id="copylink" type="button">Copy link</button><span>Checked ${esc(g.checkedAt)}. ${g.origin === "library" ? "From the library." : "Generated live."}</span></div></section>
+<div class="actions"><button id="copylink" type="button">Copy link</button><button type="button" data-copy="/g/${g.slug}.md">Copy for your agent</button><span>Checked ${esc(g.checkedAt)}. ${g.origin === "library" ? "From the library." : "Generated live."}</span></div></section>
 ${section("Can you <span class=\"hl\">skip this?</span>", `<p><strong>${{ yes: "Yes, to start.", no: "No.", unknown: "Not established." }[g.shortcut.available]}</strong> ${esc(g.shortcut.detail)}</p>${evidence(g.shortcut.evidence)}`)}
 ${section("Do you need <span class=\"hl\">approval?</span>", `<p>It depends on who will connect.</p><ul class="paths">${g.paths.map((p) => `<li class="${p.needsApproval === "no" && p.evidence.status === "uncertain" ? "depends" : p.needsApproval}"><h3>${esc(p.audience)}</h3><p class="ans">${p.needsApproval === "no" && p.evidence.status === "uncertain" ? "None found, not confirmed" : { no: "No approval", yes: "Approval needed", depends: "It depends" }[p.needsApproval]}</p><p>${esc(p.detail)}</p>${evidence(p.evidence)}</li>`).join("")}</ul>`)}
 ${g.gates.length ? section("Hurdles before the <span class=\"hl\">general public</span>", `<ul class="rows">${g.gates.map((x) => `<li><div><h3>${esc(GATES[x.kind].label)}</h3><p>${esc(x.detail)}</p></div>${evidence(x.evidence)}</li>`).join("")}</ul>`) : ""}
@@ -104,11 +138,11 @@ ${section("Steps", `<p>An agent can finish ${count("agent")} of ${g.steps.length
 ${section("Setup <span class=\"hl\">details</span>", `<p>Authentication: ${{ oauth2: "OAuth 2.0", oauth2_and_keys: "OAuth 2.0, or an API key", keys_only: "API key only", unknown: "Not established" }[g.auth]}</p>${evidence(g.authEvidence)}
 ${fields.length ? `<dl class="fields">${fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}`)}
 ${g.nuances.length ? section("What catches <span class=\"hl\">people out</span>", `<ul class="rows">${g.nuances.map((x) => `<li><div><h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p></div>${evidence(x.evidence)}</li>`).join("")}</ul>`) : ""}
-${g.openQuestions.length ? section("Still <span class=\"hl\">unknown</span>", `<ul class="plain">${g.openQuestions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>`) : ""}
+${g.openQuestions.length ? section("Still <span class=\"hl\">unknown</span>", `<ul class="plain">${g.openQuestions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul><p>Stuck on one of these? Ask ${esc(g.app)}'s developer support. This message is ready to send.</p><pre id="ask-support">${esc(supportMessage(g))}</pre><div class="actions light"><button type="button" data-copy-from="ask-support">Copy message</button></div>`) : ""}
 ${section("How this was <span class=\"hl\">checked</span>", `
-${g.attempts.length ? `<ul class="rows">${g.attempts.map((a) => `<li><div><h3>${esc(a.what)}</h3><p>${esc(a.result)}</p></div><time>${esc(a.date)}</time></li>`).join("")}</ul>` : "<p>No setup attempt has been made for this app. Everything here comes from reading the provider's pages.</p>"}
+${g.attempts.length ? `<ul class="rows">${g.attempts.map((a) => `<li><div><h3>${esc(a.what)}</h3><p>${esc(a.result)}</p></div><time>${esc(a.date)}</time></li>`).join("")}</ul><p>No OAuth app was registered with ${esc(g.app)}.</p>` : "<p>No setup attempt has been made for this app. Everything here comes from reading the provider's pages.</p>"}
 <p>${g.audit.checked} quoted claims were checked against the pages they cite. ${g.audit.downgraded.length ? `${g.audit.downgraded.length} failed and are now marked uncertain.` : "All of them held."}</p>
-<ul class="plain">${g.sources.map((x) => `<li>${link(x.url, x.title)}</li>`).join("")}</ul><p><a href="/g/${g.slug}.json">Guide as JSON</a></p>`)}</article>`,
+<ul class="plain">${g.sources.map((x) => `<li>${link(x.url, x.title)}</li>`).join("")}</ul><p><a href="/g/${g.slug}.md">Guide as Markdown</a> · <a href="/g/${g.slug}.json">Guide as JSON</a></p>`)}</article>`,
     "guide.js",
   );
 };

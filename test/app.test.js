@@ -4,8 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ApiError } from "@google/genai";
+import { probeToken, readAnswer } from "../src/probe.js";
 import { generate, APPROVAL_PAGE } from "../src/pipeline.js";
-import { assertAllowed, isPublic } from "../src/reader.js";
+import { assertAllowed, isPublic, postForm } from "../src/reader.js";
 import { createApp } from "../src/server.js";
 import { difficulty, claims, DraftGuide } from "../src/schema.js";
 import { quoteOnPage, verifyQuotes, checkApproval, checkConsole, checkNotes, checkStrength, completeEndpoints, termsOnPage, statesLifetime, statesAuthorizeUrl, statesReviewTime, closestText, sectionOf, wordsElsewhere } from "../src/verify.js";
@@ -394,4 +395,41 @@ test("server without a key: library works, generation says why", async (t) => {
   assert.equal((await fetch(u)).status, 200);
   assert.equal((await post(u, "acme2.test")).status, 503);
   assert.equal((await (await post(u, "github")).json()).slug, "github");
+});
+
+test("probe: an OAuth error proves the token URL, anything else proves nothing", async () => {
+  assert.equal(readAnswer(401, '{"error":"invalid_client"}').said, "invalid_client");
+  assert.ok(readAnswer(400, '{"error":"invalid_request","error_description":"Missing required parameter: code_verifier."}').pkce);
+  assert.ok(readAnswer(400, '{"client_id":["not snowflake"]}'));
+  assert.doesNotMatch(readAnswer(400, '{"error":"invalid_grant","error_description":"Malformed. Trace ID: abc"}').said, /Trace/);
+  for (const [s, b] of [[404, '{"error":"Not Found"}'], [200, '{"error":"invalid_client"}'], [401, "<html>invalid_client</html>"], [500, '{"error":"invalid_client"}'], [400, "null"]]) assert.equal(readAnswer(s, b), null, b);
+
+  const g = (tokenUrl, evidence = src("x")) => ({ setup: { tokenUrl, endpointsEvidence: evidence } });
+  const asked = [];
+  const send = async (url) => (asked.push(url), { status: 401, body: '{"error":"invalid_client"}' });
+  assert.equal((await probeToken(g("https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token"), { send })).confirms, "tokenUrl");
+  assert.deepEqual(asked, ["https://login.microsoftonline.com/common/oauth2/v2.0/token"]);
+  assert.equal(await probeToken(g("https://{shop}.acme.test/token"), { send }), null);
+  assert.equal(await probeToken(g("https://acme.test/token", unsure), { send }), null, "an unsourced address is not contacted");
+  assert.equal(await probeToken(g("https://acme.test/token"), { send: async () => { throw new Error("down"); } }), null);
+  assert.equal(asked.length, 1);
+  await assert.rejects(postForm("http://127.0.0.1/token", {}), /not allowed/);
+});
+
+test("guide as Markdown says who does each step and what is uncertain", () => {
+  const md = views.markdown({ ...find("gmail") });
+  assert.match(md, /PERSON:/);
+  assert.match(md, /\[sourced: https:/);
+  assert.match(md, /never ask for a secret/);
+});
+
+test("a known review is not also listed as unknown, and a docs page is not the console", () => {
+  const g = { ...draft(), paths: [{ audience: "You and your testers", needsApproval: "no", detail: "Ten accounts.", evidence: src("You can install it in ten accounts") }, { audience: "The general public", needsApproval: "yes", detail: "Reviewed.", evidence: src("Listings are manually reviewed") }] };
+  checkApproval(g, { downgraded: [] });
+  assert.equal(g.paths[0].evidence.status, "uncertain");
+  assert.deepEqual(g.openQuestions, []);
+  const url = "https://developers.acme.test/docs/apps/create-an-app";
+  g.setup.consoleUrl = url;
+  checkConsole(g, [{ ...PAGE, links: [url] }], { downgraded: [] });
+  assert.equal(g.setup.consoleUrl, "");
 });

@@ -205,7 +205,8 @@ export function checkApproval(guide, audit) {
     audit.downgraded.push(`paths.${i}: ${why}`);
   });
   const unproven = guide.paths.some((p) => p.needsApproval === "no" && p.evidence.status === "uncertain");
-  if (unproven && !guide.openQuestions.some((q) => /approv|review|verif/i.test(q))) guide.openQuestions.push(`Does ${guide.app} review or approve apps before other people can connect? The pages read do not say, so ask its developer support.`);
+  const answered = guide.gates.some((x) => x.kind === "app_review") || guide.paths.some((p) => p.needsApproval === "yes" && p.evidence.status === "sourced");
+  if (unproven && !answered && !guide.openQuestions.some((q) => /approv|review|verif/i.test(q))) guide.openQuestions.push(`Does ${guide.app} review or approve apps before other people can connect? The pages read do not say, so ask its developer support.`);
 }
 
 /** Docs often print only "/oauth2/token". Complete it from an address on a page that was read, or leave it out. */
@@ -258,11 +259,12 @@ export function checkConsole(guide, pages, audit) {
   const url = guide.setup.consoleUrl;
   if (!url) return;
   const docsHome = URL.canParse(url) && new URL(url).pathname === "/" && pages.some((p) => new URL(p.url).host === new URL(url).host);
+  const docs = URL.canParse(url) && (/^docs\./.test(new URL(url).host) || /^\/docs\//.test(new URL(url).pathname));
   const seen = pages.some((p) => p.text.includes(url) || (p.links ?? []).some((l) => sameUrl(l.replace(/[?#].*$/, ""), url.replace(/[?#].*$/, ""))));
-  if (seen && !docsHome && !pageFor(pages, url)) return;
+  if (seen && !docsHome && !docs && !pageFor(pages, url)) return;
   guide.setup.consoleUrl = "";
   guide.openQuestions.push("What is the direct link to the page where the OAuth app is created?");
-  audit.downgraded.push(`setup.consoleUrl: ${docsHome || pageFor(pages, url) ? "This is a documentation page." : "This link was not on any page read."} ${url}`);
+  audit.downgraded.push(`setup.consoleUrl: ${docsHome || docs || pageFor(pages, url) ? "This is a documentation page." : "This link was not on any page read."} ${url}`);
 }
 
 /**

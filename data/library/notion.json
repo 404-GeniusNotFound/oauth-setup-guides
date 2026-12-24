@@ -291,7 +291,14 @@
   ],
   "origin": "library",
   "checkedAt": "2026-12-23",
-  "attempts": [],
+  "attempts": [
+    {
+      "what": "Sent a made-up client to api.notion.com/v1/oauth/token",
+      "result": "HTTP 401, \"invalid_client\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-24",
+      "confirms": "tokenUrl"
+    }
+  ],
   "sources": [
     {
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
