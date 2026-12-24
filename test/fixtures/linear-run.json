@@ -1,0 +1,504 @@
+{
+ "about": "A real run for linear.app on 2026-12-23, replayed by scripts/replay.js",
+ "events": [
+  {
+   "stage": "search",
+   "message": "Searching for the developer docs of linear.app"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/developers/oauth-2-0-authentication"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/developers/integration-directory"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/docs/third-party-application-approvals"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/developers/rate-limiting"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/developers/oauth-app-manifests"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/developers/oauth-actor-authorization"
+  },
+  {
+   "stage": "read",
+   "message": "Reading https://linear.app/docs/api-and-webhooks"
+  },
+  {
+   "stage": "write",
+   "message": "Writing the guide from 8 pages"
+  },
+  {
+   "stage": "check",
+   "message": "Checking every quote against the page it cites"
+  },
+  {
+   "stage": "check",
+   "message": "Second reviewer is testing 21 claims"
+  }
+ ],
+ "guide": {
+  "app": "Linear",
+  "website": "https://linear.app",
+  "auth": "oauth2_and_keys",
+  "authEvidence": {
+   "status": "sourced",
+   "quotes": [
+    {
+     "url": "https://linear.app/developers/oauth-2-0-authentication",
+     "quote": "Linear supports OAuth2 authentication, which is recommended if you’re building applications to integrate with Linear."
+    },
+    {
+     "url": "https://linear.app/docs/api-and-webhooks",
+     "quote": "Admins and permitted Members can create personal API keys from _Settings > Account > Security & Access._"
+    }
+   ],
+   "note": ""
+  },
+  "verdict": "You can start without approval by creating a private OAuth2 app as a workspace admin. Reaching other workspaces requires public distribution and approval where paid customers enable Third-Party App Approvals; directory listing is optional, and the review time is not confirmed.",
+  "shortcut": {
+   "available": "yes",
+   "detail": "A Composio-managed OAuth app is listed for Linear.",
+   "evidence": {
+    "status": "sourced",
+    "quotes": [
+     {
+      "url": "https://docs.composio.dev/toolkits/linear.md",
+      "quote": "- **Auth:** OAUTH2, API_KEY - **Composio-managed OAuth available?** Yes"
+     }
+    ],
+    "note": ""
+   }
+  },
+  "time": {
+   "handsOnMinutes": {
+    "min": 15,
+    "max": 45
+   },
+   "wait": "Not confirmed",
+   "waitEvidence": {
+    "status": "uncertain",
+    "quotes": [],
+    "note": "Linear does not publish a review turnaround time for the optional Integration Directory submission, nor does it state a waiting period for public OAuth apps outside the directory. Email integrations@linear.app or ask in the #api channel of Linear's Slack community to confirm."
+   }
+  },
+  "paths": [
+   {
+    "audience": "You and your testers",
+    "needsApproval": "no",
+    "detail": "Create a private OAuth2 app in your own workspace (admin permissions required). Linear recommends using a dedicated workspace so all admin users can access and manage the app.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/docs/api-and-webhooks",
+       "quote": "Create and manage webhooks and OAuth applications in _Settings > Administration > API._ Admin permissions in your workspace are necessary to view this page."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "It is **highly recommended** you create a workspace for the purpose of managing the OAuth2 Application, as each admin user will have access."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-app-manifests",
+       "quote": "Whether the application is private to one workspace or publicly installable."
+      }
+     ],
+     "note": "Not stated by the source: Does not explicitly state that no approval is needed for private apps."
+    }
+   },
+   {
+    "audience": "A customer's workspace",
+    "needsApproval": "depends",
+    "detail": "Any paid customer workspace can enable Third-Party App Approvals, which lets members request installation and requires a workspace owner (Enterprise) or admin (other paid plans) to approve or deny it.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/docs/third-party-application-approvals",
+       "quote": "Third-party application approvals are available on any paid plan."
+      },
+      {
+       "url": "https://linear.app/docs/third-party-application-approvals",
+       "quote": "When a workspace member tries to install a third-party app, Linear will display a screen which allows the member to request approval and optionally include a reason for their request."
+      },
+      {
+       "url": "https://linear.app/docs/third-party-application-approvals",
+       "quote": "A workspace owner in an Enterprise workspace—or a workspace admin in any other paid workspace—can turn on third-party application approvals from [Settings > Administration > Security](https://linear.app/settings/security)."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "audience": "The general public",
+    "needsApproval": "depends",
+    "detail": "Set distribution to public so other workspaces can install the app, and optionally submit to the Integration Directory for public discovery. Paid customer workspaces may still require workspace owner or admin approval.",
+    "evidence": {
+     "status": "uncertain",
+     "quotes": [],
+     "note": "Linear documents private vs. public distribution and an optional Integration Directory review process, but does not explicitly state whether public OAuth apps outside the directory ever face a review gate or install cap. Email integrations@linear.app to confirm before a large-scale rollout."
+    }
+   }
+  ],
+  "gates": [],
+  "setup": {
+   "consoleUrl": "https://linear.app/settings/api/applications/new",
+   "authorizeUrl": "https://linear.app/oauth/authorize",
+   "tokenUrl": "https://api.linear.app/oauth/token",
+   "scopes": "Default/starter scopes: read (always present), write, issues:create, comments:create (Composio's default auth config requests these four). Additional scopes include timeSchedule:write, admin (user actor only), oauth:create, and app-actor-only scopes such as customer:read, customer:write, initiative:read, initiative:write, customView:read, app:mentionable, and app:assignable. No scope tier is documented as triggering Linear review.",
+   "tokens": "Authorization-code access tokens are valid for 24 hours with rotating 30-day refresh tokens (30-minute retry window if a refresh response is lost). Client-credentials tokens use the app actor, last 30 days, and have no refresh token. All OAuth2 apps migrated to the new refresh token system on April 1, 2026.",
+   "endpointsEvidence": {
+    "status": "sourced",
+    "quotes": [
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Create a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application."
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "GET https://linear.app/oauth/authorize HTTP/1.1"
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "POST https://api.linear.app/oauth/token HTTP/1.1"
+     }
+    ],
+    "note": ""
+   },
+   "scopesEvidence": {
+    "status": "uncertain",
+    "quotes": [
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "* `read` - (Default) Read access for the user's account. This scope will always be present."
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "* `write` - Write access for the user's account. If your application only needs to create comments, use a more targeted scope"
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "* `admin` - User actor only. Grants access to admin-level endpoints. Request it only when needed."
+     }
+    ],
+    "note": "Reviewer pass: The evidence lacks support that Composio's default config requests those four scopes or that no scope tier triggers Linear review."
+   },
+   "tokensEvidence": {
+    "status": "sourced",
+    "quotes": [
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "After a successful request, a valid access token and refresh token will be returned in the response. The access token is valid for 24 hours and will need to be refreshed when it expires."
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Each refresh token expires 30 days after issuance. A successful refresh returns a new access token and refresh token, with a new 30-day refresh-token lifetime. API requests do not extend either lifetime."
+     },
+     {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Client-credentials tokens use the `app` actor, are valid for 30 days, and do not include a refresh token."
+     }
+    ],
+    "note": ""
+   }
+  },
+  "steps": [
+   {
+    "title": "Create a dedicated Linear workspace",
+    "detail": "Set up a separate workspace to own the OAuth2 app, since every admin in that workspace will have access to manage it.",
+    "owner": "you",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "It is **highly recommended** you create a workspace for the purpose of managing the OAuth2 Application, as each admin user will have access."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Register the OAuth2 application and copy secrets",
+    "detail": "As a workspace admin, create the OAuth2 application in Settings > Administration > API (or at the direct new-application URL), configure redirect callback URLs, and securely store the client ID and client secret.",
+    "owner": "you",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "Create a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application."
+      },
+      {
+       "url": "https://linear.app/docs/api-and-webhooks",
+       "quote": "Create and manage webhooks and OAuth applications in _Settings > Administration > API._ Admin permissions in your workspace are necessary to view this page."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Configure distribution and optional manifest or client credentials",
+    "detail": "Choose private (single workspace) or public (installable by other workspaces), optionally prepare a JSON manifest or pre-populated setup URL, and toggle on client credentials if you need server-to-server app-actor tokens.",
+    "owner": "together",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-app-manifests",
+       "quote": "OAuth app manifests let developers define a Linear OAuth app as structured data instead of filling the form manually."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "You must first toggle on client credentials tokens for your OAuth2 app when creating or editing the app in Linear"
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Choose scopes and actor mode",
+    "detail": "Pick minimal comma-separated scopes for the authorization request (not the manifest), and add actor=app if the agent should act as the app rather than as each authorizing user.",
+    "owner": "agent",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-app-manifests",
+       "quote": "Request scopes in the authorization or client-credentials request, not the manifest."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-actor-authorization",
+       "quote": "To enable the actor authorization, add `actor=app` parameter to your [OAuth authorization URL](https://linear.app/developers/oauth-2-0-authentication#redirect-user-access-requests-to-linear)."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Build the authorization redirect with state and optional PKCE",
+    "detail": "Redirect users to https://linear.app/oauth/authorize with client_id, redirect_uri, response_type=code, scope, and state (verified on callback), plus code_challenge and code_challenge_method if using PKCE.",
+    "owner": "agent",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "Any `state` parameter you specified in step 2 will also be returned in the URL params and must match the value specified in step 2."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "Linear supports the [PKCE flow](https://www.oauth.com/oauth2-servers/pkce/authorization-request/). To use this flow, you'll need to include two additional parameters as part of your `/authorize` request:"
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Exchange the code and implement token refresh",
+    "detail": "POST URL-encoded form parameters to https://api.linear.app/oauth/token, store the 24-hour access token and 30-day rotating refresh token together, and retry with the same refresh token within 30 minutes if a refresh response is lost.",
+    "owner": "agent",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "If a refresh succeeds but its response is lost, retry with the same refresh token within 30 minutes of the original successful refresh to recover the replacement credentials."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Guide paid customer workspaces through approval if enabled",
+    "detail": "If a customer turns on Third-Party App Approvals, have a member submit the in-app request so the workspace owner (Enterprise) or admin (other paid plans) can approve it from their email or in-app notification.",
+    "owner": "together",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/docs/third-party-application-approvals",
+       "quote": "Workspace owners in Enterprise workspaces—and workspace admins in all other paid workspaces—will receive an email and an in-app notification when an application has been requested for approval."
+      }
+     ],
+     "note": "Not stated by the source: Approval happens on the workspace applications page linked in the notification."
+    }
+   },
+   {
+    "title": "Optional: submit to the Linear Integration Directory",
+    "detail": "Prepare listing copy and required visual assets (320x320 color and monochrome white icons, plus 1 to 3 showcase images at 1600x1000), fill out the submission form, and email assets to integrations@linear.app if not linked in the form.",
+    "owner": "together",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/integration-directory",
+       "quote": "Submit assets to [integrations@linear.app](mailto:integrations@linear.app) or include a link in the form."
+      }
+     ],
+     "note": ""
+    }
+   }
+  ],
+  "nuances": [
+   {
+    "title": "All OAuth2 apps require rotating refresh tokens",
+    "detail": "Since April 1, 2026, all OAuth2 apps migrated to the refresh token system, so even actor=app authorization-code grants must rotate 30-day refresh tokens instead of assuming permanent tokens.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "All OAuth2 applications were migrated to the new refresh token system on April 1, 2026."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Client secret rotation behaves differently by grant type",
+    "detail": "Rotating your client secret immediately invalidates client-credentials tokens, while existing authorization-code access and refresh tokens keep working and use the new secret on the next refresh.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "Rotating your client secret immediately invalidates any client credentials tokens issued for your application. It does not revoke access or refresh tokens already granted to individual workspaces — those keep working, and will use your new secret the next time they're refreshed."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Updating or removing app-actor scopes replaces or revokes tokens",
+    "detail": "For actor=app authorization-code installs, pass update_scopes_on_existing_token=true with the complete scope set to add scopes (this replaces existing tokens); to remove scopes, revoke and re-authorize.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-actor-authorization",
+       "quote": "**For authorization-code installations**, repeat the authorization flow with `update_scopes_on_existing_token=true`. Request the complete scope set: all existing scopes plus any scopes being added."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-actor-authorization",
+       "quote": "Exchanging the resulting authorization code replaces the installation’s access and refresh tokens, even if the scopes have not changed. Save the new pair and update every process that shares the installation’s credentials."
+      },
+      {
+       "url": "https://linear.app/developers/oauth-actor-authorization",
+       "quote": "To remove scopes, revoke the existing authorization and authorize again with the reduced scope set. Repeating the ordinary installation flow without `update_scopes_on_existing_token=true` does not update an existing installation."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Integration Directory rejects scripts and hobbyist apps",
+    "detail": "Linear focuses its directory on integrations from formal companies that are useful to the community; you can still email integrations@linear.app if you think your integration qualifies.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/integration-directory",
+       "quote": "We'll accept integrations that we think are useful to the community and are built by formal companies. We generally do not accept scripts, low-effort/vibe coded or apps built by hobbyists, but feel free to reach out to [integrations@linear.app](mailto:integrations@linear.app) if you think it should be included."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Client-credentials tokens have an asynchronous 1,000-token cleanup limit",
+    "detail": "Linear cleans up excess client-credentials tokens asynchronously per app and workspace, retaining the most recently used unexpired tokens rather than enforcing a hard issuance cap.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/oauth-2-0-authentication",
+       "quote": "The 1,000-token limit is enforced through asynchronous cleanup, not a strict issuance ceiling. Cleanup retains the most recently used unexpired client-credentials tokens per app and workspace; unused tokens fall back to creation time."
+      }
+     ],
+     "note": ""
+    }
+   },
+   {
+    "title": "Rate limits scale by workspace plan and actor mode",
+    "detail": "OAuth app rate limits follow the workspace's plan multipliers (Free/Basic 1x, Business 2x, Enterprise 5x), and actor=app workspace-level apps scale up further with paid user count. Temporary increases can be requested from Linear support.",
+    "evidence": {
+     "status": "sourced",
+     "quotes": [
+      {
+       "url": "https://linear.app/developers/rate-limiting",
+       "quote": "Requests authenticated using an API key or an OAuth app receive rate limits based on the workspace's plan. The request and complexity limits listed above are the standard limits."
+      },
+      {
+       "url": "https://linear.app/developers/rate-limiting",
+       "quote": "In addition to the plan multipliers, we dynamically increase rate limits further for workspace level OAuth apps using [Actor Authorization](https://linear.app/developers/oauth-actor-authorization) based on number of paid users in that workspace."
+      },
+      {
+       "url": "https://linear.app/developers/rate-limiting",
+       "quote": "If you temporarily require higher limits, you can request them by contacting Linear support where we'll review them on a case by case basis."
+      }
+     ],
+     "note": ""
+    }
+   }
+  ],
+  "openQuestions": [
+   "How long does Linear take to review an optional Integration Directory submission? No SLA or estimate is published on linear.app/developers/integration-directory; email integrations@linear.app or ask in Linear's #api Slack channel.",
+   "Are there any undocumented user caps, workspace-install limits, or mandatory security/verification reviews for public OAuth apps that are not listed in the Integration Directory? Confirm with integrations@linear.app or Linear support before a large rollout."
+  ],
+  "slug": "linear-app",
+  "origin": "live",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+   {
+    "url": "https://docs.composio.dev/toolkits/linear.md",
+    "title": "Linear"
+   },
+   {
+    "url": "https://linear.app/developers/rate-limiting",
+    "title": "Rate limiting"
+   },
+   {
+    "url": "https://linear.app/developers/oauth-2-0-authentication",
+    "title": "OAuth 2.0 authentication"
+   },
+   {
+    "url": "https://linear.app/developers/integration-directory",
+    "title": "Integration Directory"
+   },
+   {
+    "url": "https://linear.app/docs/third-party-application-approvals",
+    "title": "Third-Party App Approvals"
+   },
+   {
+    "url": "https://linear.app/developers/oauth-actor-authorization",
+    "title": "OAuth actor authorization"
+   },
+   {
+    "url": "https://linear.app/docs/api-and-webhooks",
+    "title": "API and Webhooks"
+   },
+   {
+    "url": "https://linear.app/developers/oauth-app-manifests",
+    "title": "OAuth application manifests"
+   }
+  ],
+  "audit": {
+   "checked": 21,
+   "downgraded": [
+    "setup.scopes: Reviewer pass: The evidence lacks support that Composio's default config requests those four scopes or that no scope tier triggers Linear review."
+   ],
+   "rejectedQuotes": []
+  }
+ }
+}

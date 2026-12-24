@@ -1,0 +1,320 @@
+{
+  "app": "Microsoft Outlook",
+  "website": "https://portal.azure.com/",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+        "quote": "The OAuth 2.0 authorization code grant type, or auth code flow, enables a client application to obtain authorized access to protected resources like web APIs."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can start immediately after registering your app in the Azure portal and configuring your credentials. No public review step was found, but the provider does not rule one out, and publisher verification is required for multitenant apps.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth available? Yes",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/outlook.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 10,
+      "max": 30
+    },
+    "wait": "None found, not confirmed",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "Publisher verification takes minutes, but no formal review queue waiting time is published by Microsoft for standard scopes. Check Microsoft Partner Center for verification status."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Developers can create an app registration in Azure and connect immediately.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+            "quote": "Registering your application in Microsoft Entra establishes a trust relationship between your app and the Microsoft identity platform."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "depends",
+      "detail": "Depending on tenant consent settings, users may consent or a tenant admin must grant admin consent.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+            "quote": "Before an application can access your organization's data, a user must grant the application permissions to do so."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "yes",
+      "detail": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "business_verification",
+      "detail": "Publisher verification requires a verified Microsoft AI Cloud Partner Program account.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "Verifying an app includes using a Microsoft AI Cloud Partner Program (CPP), formerly known as Microsoft Partner Network (MPN), account that's been verified"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://portal.azure.com/",
+    "authorizeUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+    "tokenUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+    "scopes": "Starter scopes include Mail.Read, openid, and offline_access.",
+    "tokens": "Access tokens last 60-90 minutes. Refresh tokens rotate upon every use.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "quote": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize?"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "quote": "POST /{tenant}/oauth2/v2.0/token HTTP/1.1"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "quote": "In this example request, the client requests the openid, offline_access, and https://graph.microsoft.com/mail.read permissions from the user."
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens",
+          "quote": "When issued, the Microsoft identity platform assigns a random value ranging between 60-90 minutes (75 minutes on average) as the default lifetime of an access token."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens",
+          "quote": "Refresh tokens replace themselves with a fresh token upon every use."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Register the Application",
+      "detail": "Sign in to the Azure portal, open App registrations, and click New registration.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "Sign in to the Azure portal, open App registrations, and click New registration."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure Redirect URI and Account Types",
+      "detail": "Select supported account types and enter the Web platform redirect URI.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "Under Redirect URI, select the Web platform, enter https://backend.composio.dev/api/v1/auth-apps/add, and click Register."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Generate Client Secret",
+      "detail": "Open Certificates & secrets and click New client secret to generate credentials.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "Open Certificates & secrets and click New client secret. Add a description, choose an expiry that fits your rotation policy"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure API Permissions",
+      "detail": "Add Microsoft Graph delegated permissions matching your required scopes.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "Open API permissions, click Add a permission, select Microsoft Graph, and choose Delegated permissions so the app acts as the signed-in user."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Set up Auth Config in Composio",
+      "detail": "Provide client ID, secret value, and scopes in the Composio dashboard.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "In the Composio dashboard, go to Auth Configs, click Create, and select Outlook. Enter a config name and click Next."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Complete Publisher Verification",
+      "detail": "Associate a verified Microsoft AI Cloud Partner Program account to remove unverified warnings.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "Verifying an app includes using a Microsoft AI Cloud Partner Program (CPP), formerly known as Microsoft Partner Network (MPN), account that's been verified and associating the verified PartnerID with an app registration."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Client Secret Shown Once",
+      "detail": "Azure shows the full secret value only once; if you lose it, you must create a new secret.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Refresh Token Expiration for SPA",
+      "detail": "Refresh tokens sent to a redirect URI registered as spa expire after 24 hours.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "quote": "For refresh tokens sent to a redirect URI registered as spa, the refresh token expires after 24 hours."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "Does Microsoft Outlook review or approve apps before other people can connect? The pages read do not say, so ask its developer support."
+  ],
+  "slug": "microsoft-outlook",
+  "origin": "live",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/outlook.md",
+      "title": "Outlook"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "title": "Configure How Users Consent to Applications - Microsoft Entra ID | Microsoft Learn"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "title": "How to Register an App in Microsoft Entra ID\" - Microsoft identity platform | Microsoft Learn"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens",
+      "title": "Access tokens in the Microsoft identity platform - Microsoft identity platform | Microsoft Learn"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens",
+      "title": "Refresh tokens in the Microsoft identity platform - Microsoft identity platform | Microsoft Learn"
+    }
+  ],
+  "audit": {
+    "checked": 17,
+    "downgraded": [
+      "paths.0: No approval step was found, but no quote says that none is needed."
+    ],
+    "rejectedQuotes": [],
+    "repairedQuotes": [],
+    "reworded": [
+      "paths.2: Risk-based step-up consent shows an unverified publisher warning unless publisher verification is completed."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "oauth-setup-guides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "replay": "node scripts/replay.js",
+    "generate": "node scripts/generate.js",
+    "dev-run": "node scripts/dev-run.js",
+    "review:library": "node scripts/review-library.js",
+    "check:library": "node scripts/check-library.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "undici": "^7.30.5",
+    "zod": "^4.6.7"
+  }
+}

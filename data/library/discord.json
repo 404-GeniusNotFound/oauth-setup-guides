@@ -1,0 +1,341 @@
+{
+  "slug": "discord",
+  "app": "Discord",
+  "website": "https://discord.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+        "quote": "OAuth2 enables application developers to build applications that utilize authentication and data from the Discord API."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "Sign-in and basic server access are self-serve today. If your agent reads message content, plan for a review once your app can reach more than 10,000 users. Reading a user's direct messages is partner-only.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio has a managed OAuth app for this toolkit, so you can start without registering one. You still want your own app for your name on the consent screen, custom scopes or your own rate limits.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/discord.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "Composio's default OAuth app shares quota across all users. Your own app gets a dedicated quota"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "You need permissions beyond what Composio's default app has approved"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 20,
+      "max": 45
+    },
+    "wait": "None for privileged intents below 10,000 users",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+          "quote": "No need to apply for access."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+          "quote": "If that number exceeds 10,000, your app needs to apply for Privileged Intent access."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Create an app in the developer portal and install it on a test server. Below 10,000 reachable users, privileged intents need no application either.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/quick-start/getting-started.mdx",
+            "quote": "First, you'll need to create an app in the developer portal"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "No need to apply for access."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's server",
+      "needsApproval": "no",
+      "detail": "Below 10,000 reachable users you can switch privileged intents on yourself.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "You can turn privileged intents on and off from the Developer Portal as needed. No need to apply for access."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "depends",
+      "detail": "Some scopes need Discord's approval; the rest do not. An app that uses privileged intents must apply once it passes 10,000 users, and reapply each year.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+            "quote": "Some scopes require approval from Discord to use."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "If that number exceeds 10,000, your app needs to apply for Privileged Intent access."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "must reapply each year through the Developer Portal for their continued access"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "user_cap",
+      "detail": "Privileged intents, such as message content, need review above 10,000 reachable users. You have 90 days from the notice to apply.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "You will have 90 days from the date of the notification to apply."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://discord.com/developers/applications",
+    "authorizeUrl": "https://discord.com/oauth2/authorize",
+    "tokenUrl": "https://discord.com/api/oauth2/token",
+    "scopes": "identify and guilds cover sign-in and the server list. Avoid dm_channels.read, which is for approved partners.",
+    "tokens": "Discord's example token lasts 604800 seconds, which is 7 days, and comes with a refresh token.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+          "quote": "https://discord.com/oauth2/authorize | Base authorization URL"
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+          "quote": "`expires_in` is how long, in seconds, until the returned access token expires"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+          "quote": "allows your app to see information about the user's DMs and group DMs - only available to approved partners"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Decide between user OAuth and a bot",
+      "detail": "Some actions need a bot token and refuse a user token. An agent can map your features to one or the other.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/discord.md",
+            "quote": "This endpoint requires a bot token and cannot be used by an OAuth2 user connection"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Create the app",
+      "detail": "Open the developer portal and create an app.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/quick-start/getting-started.mdx",
+            "quote": "First, you'll need to create an app in the developer portal"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Add the redirect URI and copy the secret",
+      "detail": "Register the exact callback URL and store the client secret.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+            "quote": "`redirect_uri` is whatever URL you registered when creating your application"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Build the consent URL and token exchange",
+      "detail": "Send state, and check it when the user returns.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+            "quote": "`state` will also be returned if previously sent, and should be validated at this point"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Remove privileged intents you can avoid",
+      "detail": "Move text commands to slash commands. This removes the most common reason for a review.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "Slash commands are the recommended replacement and don't require any privileged intents."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Prepare the intent application early",
+      "detail": "An agent can draft the use case, retention and security answers. You check and submit them.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "Explain what your bot does with the data and why interactions can't replace it."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "The '100 servers' rule is out of date",
+      "detail": "Many tutorials still say that review starts at 100 servers. Since June 10, 2026 it depends on users reached.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "The review threshold is now based on users, not servers"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Switch intents on in two places",
+      "detail": "If the portal and your code disagree, the bot fails with an error.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "There are two places you need to enable a privileged intent if you have access"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "You can keep growing during review",
+      "detail": "Your app keeps its access while Discord looks at the request.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+            "quote": "your app will continue to function with the intents you are requesting access to"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "How long Discord takes to review a privileged intent request. The guide gives your 90-day deadline but not theirs.",
+    "Whether app verification has other requirements beyond intents. We did not find a current page on it."
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx",
+      "title": "raw.githubusercontent.com/discord/discord-api-docs/main/developers/topics/oauth2.mdx"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/discord.md",
+      "title": "docs.composio.dev/toolkits/discord.md"
+    },
+    {
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "title": "docs.composio.dev/docs/auth-configuration/custom-auth-configs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx",
+      "title": "raw.githubusercontent.com/discord/discord-api-docs/main/developers/gateway/getting-started-with-privileged-intent-review.mdx"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/discord/discord-api-docs/main/developers/quick-start/getting-started.mdx",
+      "title": "raw.githubusercontent.com/discord/discord-api-docs/main/developers/quick-start/getting-started.mdx"
+    }
+  ],
+  "audit": {
+    "checked": 19,
+    "downgraded": []
+  }
+}

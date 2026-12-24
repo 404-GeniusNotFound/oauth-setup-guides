@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/generated/
+data/dev-cache/
+data/earlier-runs/
+backup-*/

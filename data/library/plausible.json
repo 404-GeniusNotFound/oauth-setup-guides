@@ -1,0 +1,232 @@
+{
+  "slug": "plausible",
+  "app": "Plausible Analytics",
+  "website": "https://plausible.io",
+  "auth": "keys_only",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+        "quote": "you can authenticate your request by sending the key in the Authorization header of your request"
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "There is no OAuth app to register for the Stats API: each customer creates an API key and gives it to you. Setup takes minutes, and your work moves to collecting and storing those keys safely.",
+  "shortcut": {
+    "available": "unknown",
+    "detail": "A managed OAuth app does not apply, because access uses a key. Composio lists a Plausible toolkit; check there how it takes the key.",
+    "evidence": {
+      "status": "uncertain",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/plausible_analytics.md",
+          "quote": ""
+        }
+      ],
+      "note": "We opened the toolkit page but did not check a connection."
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 10,
+      "max": 20
+    },
+    "wait": "None",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+          "quote": "Click Create API Key to confirm its creation."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Create a key in your own team.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "API keys are scoped to one team."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "Each customer",
+      "needsApproval": "no",
+      "detail": "Someone with the right role in the customer's team creates a key. Viewers and guests cannot.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "Owner, Admin, Editor or Billing | Yes"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://plausible.io/settings/api-keys",
+    "authorizeUrl": "",
+    "tokenUrl": "",
+    "scopes": "A Stats API key is read-only and covers one team's sites.",
+    "tokens": "A key is shown once. We saw no expiry in the docs.",
+    "endpointsEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "Not applicable: no OAuth endpoints."
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+          "quote": "A Stats API key can query sites owned by the team it was created for."
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+          "quote": "save the key because it will only be shown once"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create a Stats API key",
+      "detail": "Account settings, API keys, New API Key, Stats API.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "Click New API Key, choose Stats API and save the key because it will only be shown once."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test a query",
+      "detail": "Send the key as a Bearer token to /api/v2/query.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "The `/api/v2/query` endpoint accepts simple and complex stats queries in the POST request body"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "Authorization: Bearer YOUR-KEY"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Write the instructions your customers will follow",
+      "detail": "An agent can draft them. Tell customers to select the right team first, because the key covers only that team.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "The team selected in the top-right menu when you create the key determines which sites it can query."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Decide how to store customer keys",
+      "detail": "A key works until someone removes it. Encrypt it and offer a way to delete it.",
+      "owner": "you",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [],
+        "note": "This is our advice, not Plausible's."
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "A key does not cover every site a person can see",
+      "detail": "Guest access to a client's site is not included. The client's team has to create the key.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "A key does not inherit access to every site its owner can view across Plausible."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "Sites where the key owner is only a Guest Viewer or Guest Editor"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": "suppose you are a Guest Viewer for a client's site."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "The customer's plan matters",
+      "detail": "The Stats API appears to need the Business plan after the trial.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+            "quote": ""
+          }
+        ],
+        "note": "The docs source marks the Stats API with 'plan=business', but we did not see the pricing page. Check plausible.io before you promise it."
+      }
+    }
+  ],
+  "openQuestions": [
+    "We found no OAuth option in the Stats API reference. Plausible may offer one elsewhere, so ask them if it is essential."
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md",
+      "title": "raw.githubusercontent.com/plausible/docs/master/docs/stats-api.md"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/plausible_analytics.md",
+      "title": "docs.composio.dev/toolkits/plausible_analytics.md"
+    }
+  ],
+  "audit": {
+    "checked": 10,
+    "downgraded": []
+  }
+}

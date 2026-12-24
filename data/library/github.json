@@ -1,0 +1,321 @@
+{
+  "slug": "github",
+  "app": "GitHub",
+  "website": "https://github.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "quote": "Both OAuth apps and GitHub Apps use OAuth 2.0."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can ship today: registering an OAuth app is a short form with no review step in it. What slows people down is each customer's organization, which may have to approve your app before it can see private repositories.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio has a managed OAuth app for this toolkit, so you can start without registering one. You still want your own app for your name on the consent screen, custom scopes or your own rate limits.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/github.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "Composio's default OAuth app shares quota across all users. Your own app gets a dedicated quota"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "You need permissions beyond what Composio's default app has approved"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 15,
+      "max": 30
+    },
+    "wait": "None",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "quote": ""
+        }
+      ],
+      "note": "GitHub's registration steps end at 'Register application' and mention no review. We found no page that states outright that there is none."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Register under your own account or an organization you administer, then authorize it. The steps mention no review.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": ""
+          }
+        ],
+        "note": "GitHub's registration steps mention no review, but no page we read says outright that there is none."
+      }
+    },
+    {
+      "audience": "A customer's organization",
+      "needsApproval": "depends",
+      "detail": "New organizations restrict OAuth apps by default. A member can sign in, but an owner has to approve your app before it reaches organization resources.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "no",
+      "detail": "Anyone with a GitHub account can authorize the app for their personal resources.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": ""
+          }
+        ],
+        "note": "The registration steps show no user limit or review. Confirm with a second GitHub account."
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://github.com/settings/developers",
+    "authorizeUrl": "https://github.com/login/oauth/authorize",
+    "tokenUrl": "https://github.com/login/oauth/access_token",
+    "scopes": "Start with read:user. Add repo only if you need private repositories: it is broad and grants write access.",
+    "tokens": "With expiring tokens, access lasts 8 hours and the refresh token lasts 6 months without use.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "quote": "GET https://github.com/login/oauth/authorize"
+        },
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "quote": "POST https://github.com/login/oauth/access_token"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+          "quote": "Grants full access to public and private repositories including read and write access"
+        },
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+          "quote": "Grants access to read a user's profile data"
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Choose between an OAuth app and a GitHub App",
+      "detail": "GitHub suggests a GitHub App for finer permissions. Choose an OAuth app if your agent only ever acts as the user. An agent can compare your features with both.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "OAuth apps can only act on behalf of a user while GitHub Apps can either act on behalf of a user or independently of a user."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Register the app",
+      "detail": "Settings, Developer settings, OAuth apps, New OAuth App. Enter a name, homepage and callback URL. An agent can draft the text.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "In \"Authorization callback URL\", type the callback URL of your app."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Generate and store the client secret",
+      "detail": "Create the secret on the app's page and put it straight into your secret store or auth config. Do not paste it into a chat with an agent.",
+      "owner": "you",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": ""
+          }
+        ],
+        "note": "Secret creation is not covered on the registration page we read. Look for the client secret on the app's settings page."
+      }
+    },
+    {
+      "title": "Build the consent URL with PKCE and state",
+      "detail": "Use the S256 challenge method. GitHub does not support plain.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+            "quote": "the `plain` code challenge method is not supported"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Handle token refresh",
+      "detail": "Store the refresh token and renew before the 8-hour expiry.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+            "quote": "When your app uses access tokens that expire, you will also receive a refresh token with your access token."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test with a customer-like organization",
+      "detail": "Create a new organization, sign in as a member who is not an owner, and walk through the approval request your customers will see.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Tokens now expire",
+      "detail": "From January 5, 2027, newly registered apps on GitHub.com only support expiring user tokens. Code written for tokens that never expire will break for new apps.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "'It connected, but my repos are missing'",
+      "detail": "This is usually an organization restriction, not a bug. Tell the user to ask an organization owner to approve the app.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "organization members and outside collaborators cannot authorize OAuth app access to organization resources"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Authorization codes last 10 minutes",
+      "detail": "Exchange the code as soon as the redirect arrives.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+            "quote": "The temporary code will expire after 10 minutes."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "Whether GitHub ever reviews OAuth apps after launch, for example for abuse. The setup pages do not say."
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/github.md",
+      "title": "docs.composio.dev/toolkits/github.md"
+    },
+    {
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "title": "docs.composio.dev/docs/auth-configuration/custom-auth-configs"
+    },
+    {
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+    },
+    {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+    },
+    {
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps"
+    }
+  ],
+  "audit": {
+    "checked": 14,
+    "downgraded": []
+  }
+}

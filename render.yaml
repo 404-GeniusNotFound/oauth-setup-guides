@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: oauth-setup-guides
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY_BACKUP
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"

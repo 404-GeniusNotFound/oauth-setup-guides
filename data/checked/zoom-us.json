@@ -1,0 +1,325 @@
+{
+  "app": "Zoom",
+  "website": "zoom.us",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+        "quote": "the authorization URL using the following format: plaintext https://zoom.us/oauth/authorize?response_type=code&client_id=ZOOM_CLIENT_ID&redirect_uri=REDIRECT_URI"
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can start local testing immediately without a review. The public review time is not confirmed, and public apps must pass functionality, usability, and security reviews before reaching the general public.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth available?",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/zoom.md",
+          "quote": "- **Composio-managed OAuth available?** Yes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 30,
+      "max": 60
+    },
+    "wait": "Not confirmed",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "Zoom documentation notes review time varies based on app quality and features, so an exact public wait time is uncertain."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Development apps and local testing require no review.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "Private and beta apps do not require review."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "yes",
+      "detail": "Sharing beta apps outside your account requires Zoom approval taking up to 3-4 business days.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+            "quote": "A member of the Zoom app review team responds to your request no longer than 3-4 business days."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "yes",
+      "detail": "Public apps undergo submission completeness, branding, functionality, and security reviews.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "Public and unlisted apps undergo a dedicated review process."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "app_review",
+      "detail": "Public apps must pass functionality, usability, and security reviews.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "Public and unlisted apps undergo a dedicated review process."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "domain_verification",
+      "detail": "The domain where Zoom callbacks are received must be verified.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+            "quote": "We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://marketplace.zoom.us/",
+    "authorizeUrl": "https://zoom.us/oauth/authorize",
+    "tokenUrl": "https://zoom.us/oauth/token",
+    "scopes": "Granular scopes for meetings, webinars, cloud recordings, and users (e.g., meeting:read:meeting, user:read:user). Every scope requires security review.",
+    "tokens": "Access tokens expire after 1 hour. Refresh tokens expire after 90 days.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+          "quote": "https://zoom.us/oauth/authorize?response_type=code&client_id=ZOOM_CLIENT_ID&redirect_uri=REDIRECT_URI"
+        },
+        {
+          "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+          "quote": "POST https://zoom.us/oauth/token"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.zoom.us/docs/integrations/create/",
+          "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+        }
+      ],
+      "note": "Not stated by the source: Cloud recordings and specific scope examples are not mentioned."
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+          "quote": "Access tokens expire after one hour. After your access token expires, you can request a new one."
+        },
+        {
+          "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+          "quote": "Refresh tokens expire after 90 days. You should always use the latest refresh token for the next refresh request."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create a general app",
+      "detail": "Go to the Zoom App Marketplace, sign in, and create a General app.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "Go to the Zoom App Marketplace, and sign-in."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "In the lower-left navigation pane, click Developer."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "On the Created apps page, click Develop and select Build an app."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure OAuth settings",
+      "detail": "Set your development redirect URLs and OAuth allow lists on the Basic Info page.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Select API scopes",
+      "detail": "Add required scopes on the Scopes page.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "Select the Zoom product and check the desired scopes, then select Done."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Store app credentials",
+      "detail": "Copy and securely store your Client ID and Client Secret.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "On the app's Basic Information tab, under App Credentials, copy the Client ID and Client Secret."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test locally",
+      "detail": "Use the Local Test feature in the Development environment to test authorization.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "On the Local Test page, add and preview your app and share it with internal users."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Submit for public review",
+      "detail": "Complete required listing fields, verify domains, and submit the app for Marketplace review.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+            "quote": "External Zoom users can discover and install your app from the Zoom App Marketplace after it passes Zoom's review process."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Separate Test and Live Credentials",
+      "detail": "Development credentials differ from production credentials; use development credentials while building and testing.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create/",
+            "quote": "App credentials for development differ from app credentials for production. - Use development credentials while you are building and testing your app."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "How long does Zoom's public review take? No page read gives a time, so ask before you plan a launch date."
+  ],
+  "slug": "zoom-us",
+  "origin": "live",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/zoom.md",
+      "title": "Zoom"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+      "title": "OAuth 2.0"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+      "title": "App Review Process"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+      "title": "Sharing Private and Beta Apps"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+      "title": "Submit apps for review"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/check-review-status.md",
+      "title": "Check review status"
+    },
+    {
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "title": "Create an OAuth app"
+    }
+  ],
+  "audit": {
+    "checked": 17,
+    "downgraded": [],
+    "rejectedQuotes": [
+      "auth: The quoted text was not found on the cited page. https://docs.composio.dev/toolkits/zoom.md \"- **Auth:** OAUTH2\""
+    ],
+    "repairedQuotes": []
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "slug": "notion",
+  "app": "Notion",
+  "website": "https://www.notion.com",
+  "auth": "oauth2_and_keys",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+        "quote": "public connections follow the OAuth 2.0 protocol"
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can ship to any Notion workspace today, without review. Get one setting right at creation: the installation scope can never be changed.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio has a managed OAuth app for this toolkit, so you can start without registering one. You still want your own app for your name on the consent screen, custom scopes or your own rate limits.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/notion.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "Composio's default OAuth app shares quota across all users. Your own app gets a dedicated quota"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "You need permissions beyond what Composio's default app has approved"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 20,
+      "max": 40
+    },
+    "wait": "None",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.notion.com/guides/authorization/overview",
+          "quote": "Marketplace submission or review is not required."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Create the connection in your own workspace and authorize it.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/authorization/overview",
+            "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "Selected customer workspaces",
+      "needsApproval": "no",
+      "detail": "Choose specific workspaces at creation. You cannot change this later.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+            "quote": "Installation scope cannot be changed after creation."
+          },
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+            "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "no",
+      "detail": "Choose Any workspace. A Marketplace listing is optional and takes a separate review.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "Public connections work independently of Marketplace listings."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://app.notion.com/developers/connections",
+    "authorizeUrl": "https://api.notion.com/v1/oauth/authorize",
+    "tokenUrl": "https://api.notion.com/v1/oauth/token",
+    "scopes": "Notion uses capabilities set on the connection instead of scopes in the URL. The user then picks which pages to share.",
+    "tokens": "Each refresh returns a new access token and a new refresh token. Save both.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.notion.com/guides/authorization/overview",
+          "quote": "The URL begins with `https://api.notion.com/v1/oauth/authorize`"
+        },
+        {
+          "url": "https://developers.notion.com/guides/authorization/overview",
+          "quote": "Next, send the `code` as part of a `POST` request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+          "quote": "Notion presents a prompt describing the connection's capabilities"
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.notion.com/guides/authorization/overview",
+          "quote": "Refreshing an access token will generate a new access token and a new refresh token."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Switch to the right workspace",
+      "detail": "The workspace you are in becomes the development workspace for good. Use a company workspace, not a personal one.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "The workspace you're in becomes the connection's development workspace. It can't be changed later"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Create the connection",
+      "detail": "Developer portal, New connection. Choose OAuth, add your redirect URI and set Installable in to Any workspace.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "Under Authentication method, choose OAuth."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Set capabilities",
+      "detail": "An agent can list the smallest set your features need. You tick them on the Configuration tab.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "After creation, choose the connection's capabilities on the Configuration tab."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Copy the client ID and secret",
+      "detail": "Put them straight into your secret store or auth config.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "Then copy your OAuth client ID and OAuth client secret from the same tab."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Build the consent URL and token exchange",
+      "detail": "Keep owner=user in the URL, as in Notion's example, and store everything the token response returns.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/authorization/overview",
+            "quote": "Set up a way for your connection to store both the `access_token` and `refresh_token` that it receives."
+          },
+          {
+            "url": "https://developers.notion.com/guides/authorization/overview",
+            "quote": "https://api.notion.com/v1/oauth/authorize?owner=user"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Optional: list on the Marketplace",
+      "detail": "An agent can draft the description. You submit it and reply to feedback.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "expect to hear back from our team within 5-10 business days via email"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "The installation scope is permanent",
+      "detail": "If you choose selected workspaces and later want the public, you must create a new connection, and every user has to reconnect.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "Installation scope is set once, at creation time, and can't be changed afterward."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "One person connecting does not connect the team",
+      "detail": "Each member has to authorize separately. Plan your onboarding for that.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "each user needs to complete the authorization flow individually"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "The agent sees only pages the user picked",
+      "detail": "An empty search result often means the page was never shared. Tell users to pick a parent page.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "The user selects which pages to grant the connection access to using the page picker."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "How long a Notion access token lasts. The authorization guide describes refreshing but we saw no lifetime."
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "title": "developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/notion.md",
+      "title": "docs.composio.dev/toolkits/notion.md"
+    },
+    {
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "title": "docs.composio.dev/docs/auth-configuration/custom-auth-configs"
+    },
+    {
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "title": "developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+      "title": "developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview"
+    },
+    {
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "title": "developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+    }
+  ],
+  "audit": {
+    "checked": 18,
+    "downgraded": []
+  }
+}

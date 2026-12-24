@@ -1,0 +1,293 @@
+{
+  "app": "Raindrop.io",
+  "website": "https://raindrop.io",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://developer.raindrop.io/v1/authentication/token.md",
+        "quote": "External applications could obtain a user authorized API token via the OAuth2 protocol."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can create an app instantly for personal testing using a test token directly from the settings console. No public review step was found but the provider does not rule one out.",
+  "shortcut": {
+    "available": "no",
+    "detail": "Composio-managed OAuth available? N/A",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/raindrop.md",
+          "quote": "Composio-managed OAuth available? N/A"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 15,
+      "max": 45
+    },
+    "wait": "None found, not confirmed",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "No review waiting time is mentioned in the documentation; app registration is instantaneous."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "You can create an app instantly or use a test token directly from the settings console for personal testing.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "If you just want to test your application, or do not plan to access any data except yours account you don't need to make all of those steps."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "no",
+      "detail": "Customers can connect their accounts immediately using the standard OAuth authorization code flow once you configure your redirect URI.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "External applications could obtain a user authorized API token via the OAuth2 protocol."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "no",
+      "detail": "Anyone can connect using your registered app, provided you follow the terms and guidelines against building competing products.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/terms.md",
+            "quote": "do not build an application, website, product, or business that attempts to harm, or replace Raindrop.io, website, or services."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://app.raindrop.io/settings/integrations",
+    "authorizeUrl": "https://raindrop.io/oauth/authorize",
+    "tokenUrl": "https://raindrop.io/oauth/access_token",
+    "scopes": "No specific scopes are mentioned in the documentation.",
+    "tokens": "Access tokens expire after two weeks, and refresh tokens can be used to request new ones.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developer.raindrop.io/v1/authentication/token.md",
+          "quote": "Direct the user to our authorization URL with specified request parameters."
+        },
+        {
+          "url": "https://developer.raindrop.io/v1/authentication/token.md",
+          "quote": "Once you have the authorization code, you can exchange it for the access_token by doing a POST request"
+        },
+        {
+          "url": "https://developer.raindrop.io/v1/authentication/token.md",
+          "quote": "The authorization request GET https://raindrop.io/oauth/authorize"
+        },
+        {
+          "url": "https://developer.raindrop.io/v1/authentication/token.md",
+          "quote": "The token exchange POST https://raindrop.io/oauth/access_token"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "No scopes are mentioned in the authentication documentation."
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developer.raindrop.io/v1/authentication/token.md",
+          "quote": "For security reasons access tokens (except \"test tokens\") will expire after two weeks."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create your application",
+      "detail": "Log into the App Management Console to create your application and obtain your unique Client ID and Client Secret.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "Before getting started, developers need to create their applications in App Management Console and configure a valid OAuth redirect URL."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure redirect URL",
+      "detail": "Set up a valid OAuth redirect URL in your application settings in the console.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "Before getting started, developers need to create their applications in App Management Console and configure a valid OAuth redirect URL."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Build the authorization request",
+      "detail": "Direct users to the authorization URL with your client_id, redirect_uri, and response_type set to code.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "Direct the user to our authorization URL with specified request parameters."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Exchange code for access token",
+      "detail": "Handle the redirect, capture the authorization code, and make a POST request to exchange it for an access token and refresh token.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "Once you have the authorization code, you can exchange it for the access_token by doing a POST request with all required body parameters as JSON:"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Store client secret and tokens securely",
+      "detail": "Securely store your client secret and handle refreshing tokens before they expire after two weeks.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/v1/authentication/token.md",
+            "quote": "For security reasons access tokens (except \"test tokens\") will expire after two weeks."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Rate limiting",
+      "detail": "For requests using OAuth, you can make up to 120 requests per minute per authenticated user.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/readme.md",
+            "quote": "For requests using OAuth, you can make up to 120 requests per minute per authenticated user."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Prohibition on competing products",
+      "detail": "Do not use the API or Raindrop.io data to build an application, website, product, or business that attempts to harm or replace Raindrop.io.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.raindrop.io/terms.md",
+            "quote": "do not build an application, website, product, or business that attempts to harm, or replace Raindrop.io, website, or services."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "What are the exact character limits or formatting rules for redirect URIs?",
+    "Are separate test and live applications supported in the console?",
+    "Does Raindrop.io review or approve apps before other people can connect? The pages read do not say, so ask its developer support."
+  ],
+  "slug": "raindrop-io",
+  "origin": "live",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/raindrop.md",
+      "title": "Raindrop.io"
+    },
+    {
+      "url": "https://developer.raindrop.io/v1/authentication.md",
+      "title": "Authentication"
+    },
+    {
+      "url": "https://developer.raindrop.io/v1/authentication/token.md",
+      "title": "Obtain access token"
+    },
+    {
+      "url": "https://developer.raindrop.io/v1/authentication/calls.md",
+      "title": "Make authorized calls"
+    },
+    {
+      "url": "https://developer.raindrop.io/llms.txt",
+      "title": "API Documentation"
+    },
+    {
+      "url": "https://developer.raindrop.io/terms.md",
+      "title": "Terms & Guidelines"
+    },
+    {
+      "url": "https://developer.raindrop.io/readme.md",
+      "title": "Overview"
+    },
+    {
+      "url": "https://help.raindrop.io/integrations",
+      "title": "Integrations - Raindrop.io Help"
+    }
+  ],
+  "audit": {
+    "checked": 14,
+    "downgraded": [
+      "paths.1: No approval step was found, but no quote says that none is needed.",
+      "paths.2: No approval step was found, but no quote says that none is needed."
+    ],
+    "rejectedQuotes": [],
+    "repairedQuotes": []
+  }
+}

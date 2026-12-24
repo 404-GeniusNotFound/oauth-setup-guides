@@ -1,0 +1,315 @@
+{
+  "app": "Calendly",
+  "website": "calendly.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "quote": "Create an OAuth app to access Calendly data on behalf of other Calendly users. Then use the OAuth authorization code flow with PKCE to get an access token for each user."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "Developers can create a Sandbox app immediately for local development and testing without approval. No public review step was found but the provider does not rule one out.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth available? Yes",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/calendly.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 30,
+      "max": 60
+    },
+    "wait": "None found, not confirmed",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "No review waiting time is mentioned in the provider's documentation."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Developers can create a Sandbox app immediately for local development and testing without approval.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "no",
+      "detail": "Customers can connect their workspace by authorizing a Production app configured with the necessary scopes.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/overview",
+            "quote": "If you need to provide a way for Calendly members to securely share their Calendly account data with a public application you’ve built, then use OAuth 2.1."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "no",
+      "detail": "Production apps can be used by real users, but no formal review step or waiting period is documented.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [],
+        "note": "No approval step was found in documentation."
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://calendly.com/app/developer",
+    "authorizeUrl": "https://auth.calendly.com/oauth/authorize",
+    "tokenUrl": "https://auth.calendly.com/oauth/token",
+    "scopes": "Common scopes include scheduled_events:read, scheduled_events:write, availability:read, event_types:read, and webhooks:write.",
+    "tokens": "Access tokens expire after 2 hours. Refresh tokens use single-use rotation where each refresh token is revoked immediately after a successful POST /oauth/token call.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "quote": "Note: Access Tokens expire after 2 hours."
+        },
+        {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "quote": "CODE_CHALLENGE with your values. https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID"
+        },
+        {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "quote": "Get Access Token at https://auth.calendly.com/oauth/token."
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "quote": "Authorization scopes define the permissions that an application requests when accessing Calendly APIs on behalf of a user."
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+          "quote": "A refresh token is revoked immediately after a successful POST /oauth/token call."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create a Calendly developer account and OAuth app",
+      "detail": "Log in to Calendly, open Developer tools, select Create OAuth app, and enter your app name and redirect URI.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "On the OAuth apps tab, select Create OAuth app. Enter the app details: App name: use letters, numbers, hyphens, and spaces only."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure redirect URIs and scopes",
+      "detail": "Set your exact redirect URI (HTTPS for production, localhost allowed for sandbox) and select the required API scopes.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Select the scopes that your app needs. Select at least one scope. Learn more about scopes."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Store client credentials securely",
+      "detail": "Copy and securely store your Client ID, Client Secret, and Webhook signing key since they cannot be viewed again.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Implement PKCE and authorize users",
+      "detail": "Generate a code verifier and challenge using S256, then redirect users to Calendly's authorization URL.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method. If the authorization request does not include a code challenge, the request fails."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Exchange authorization code for tokens",
+      "detail": "Send a POST request to https://auth.calendly.com/oauth/token with grant_type authorization_code, code, redirect_uri, client_id, and code_verifier.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Send a POST request to Get Access Token at https://auth.calendly.com/oauth/token. Include these parameters: grant_type: authorization_code"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Handle refresh token rotation",
+      "detail": "Implement single-use refresh token rotation by immediately overwriting stored refresh tokens upon every successful token refresh response.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+            "quote": "Treats refresh tokens as single-use. Immediately overwrites the stored refresh token with the new refresh_token from every successful POST /oauth/token response."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "PKCE Required",
+      "detail": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Secrets Shown Once",
+      "detail": "Client secrets and webhook signing keys are shown only once and cannot be viewed again.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+            "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Refresh Token Rotation",
+      "detail": "Refresh tokens are single-use and revoked immediately after a successful token exchange, requiring code to store the newly issued refresh token.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+            "quote": "A refresh token is revoked immediately after a successful POST /oauth/token call."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "Are there any unlisted verification or review criteria for production apps targeting the general public?"
+  ],
+  "slug": "calendly-com",
+  "origin": "live",
+  "checkedAt": "2026-12-24",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/calendly.md",
+      "title": "Calendly"
+    },
+    {
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "title": "Creating an OAuth app | Calendly | Developer Documentation"
+    },
+    {
+      "url": "https://developer.calendly.com/docs/authentication/overview",
+      "title": "Authentication | Calendly | Developer Documentation"
+    },
+    {
+      "url": "https://developer.calendly.com/docs/authentication/scopes",
+      "title": "Authorization Scopes | Calendly | Developer Documentation"
+    },
+    {
+      "url": "https://calendly.com/legal/developer-policy",
+      "title": "Developer Policy — Security, Data Use & Integration Guidelines | Calendly"
+    },
+    {
+      "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+      "title": "Frequently Asked Questions | Calendly | Developer Documentation"
+    },
+    {
+      "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+      "title": "Get Access Token | Calendly | Developer Documentation"
+    },
+    {
+      "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+      "title": "How to handle single-use refresh tokens | Calendly | Developer Documentation"
+    }
+  ],
+  "audit": {
+    "checked": 16,
+    "downgraded": [
+      "paths.1: No approval step was found, but no quote says that none is needed."
+    ],
+    "rejectedQuotes": [],
+    "repairedQuotes": []
+  }
+}

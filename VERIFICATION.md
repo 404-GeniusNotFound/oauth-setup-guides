@@ -1,0 +1,126 @@
+# Verification log
+
+Checked on 2026-12-23.
+
+## Result
+
+`npm run check:library` found 156 of 156 quotes on 27 live pages across the 6 guides. That shows that the quoted words are on the cited pages.
+
+`npm run review:library` then asked `gemini-helium` whether the quotes support the claims. It rejected 8 claims. Each was given better evidence, narrowed, or marked uncertain, and the changed guides were reviewed again. It still notes small details that some sources leave out.
+
+## Live generation
+
+Run with real Gemini models on apps outside the library: Google Calendar, YouTube, Google Drive and Microsoft Outlook. One Google Drive run went through the website in a browser. The development sandbox could only open some sites, so apps documented elsewhere were not tried there.
+
+| Model, app | Claims sourced | Claims uncertain |
+| --- | --- | --- |
+| `gemini-helium`, Google Drive | 25 | 2 |
+| `gemini-helium`, Microsoft Outlook | 18 | 8 |
+| `gemini-3.8-flash`, Google Drive | 14 | 7 |
+
+## Tested against the provider
+
+| Request | Response | What it shows |
+| --- | --- | --- |
+| Gmail API profile, no credentials | 401, "Expected OAuth 2 access token" | OAuth is required |
+| `oauth2.googleapis.com/token` with a made-up client | 401 `invalid_client`, "The OAuth client was not found." | The token URL is right, and what a wrong client ID looks like |
+| Gmail API discovery document | 12 scopes that Google's scope guide does not list | Their review level is unknown, so the guide warns about them |
+
+## Corrected by the sources
+
+| Common belief | What the source says |
+| --- | --- |
+| Discord reviews bots at 100 servers | Since June 10, 2026, privileged intents need review above 10,000 reachable users |
+| GitHub OAuth tokens do not expire | Apps registered from January 5, 2027 only support expiring tokens |
+| Any Gmail access needs a security assessment | `gmail.send` is "sensitive", not "restricted". The assessment is described for restricted scopes |
+| Public Notion integrations need review | Only a Marketplace listing does, and listing is optional |
+| LinkedIn always needs partner approval | Sign-in and posting as a member are self-serve. Company pages need review |
+
+## Problems the checks caught
+
+- Google served one page in machine-translated Portuguese when the request named no language. Its quotes failed. The checker now asks for English.
+- The first live guides were almost all "Uncertain": the reviewer saw one bare quote and rejected any claim with an extra detail. It now sees the surrounding text and can answer "mostly".
+- Quotes from numbered lists failed because of the numbers. The quote check now ignores list markers.
+- A headline repeated a waiting time that no source supported. Headlines are now written from surviving claims only.
+- Asked for Markdown, Google returns the same page with different spacing. The quote check now ignores spaces before punctuation.
+- Setup details first used one quote for the URLs, scopes and token lifetime together. Each now has its own evidence.
+- Requests to GitHub's OAuth endpoints were answered by the development sandbox's proxy, not by GitHub. They were thrown out, so GitHub has no "Tested" claims.
+
+## Who did the live-guide checks
+
+Claude Code compared each of the five live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. Dropbox's first guide is the only one here that shows an unprepared result from a nearly final version.
+
+## Live guide compared with the docs: Calendly, December 23, 2026
+
+Generated with `gemini-3.5-flash-lite` and compared with Calendly's developer documentation.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | URLs, PKCE and steps right. Missed the token lifetime and redirect rules, linked to the docs home page as the console, and marked "no approval" as Sourced without proof |
+| Next attempt | Stopped: Gemini answered 503, high demand, after three retries |
+| Final guide | Console link, URLs, scopes, two-hour access tokens, single-use refresh tokens, redirect rules, separate Sandbox and Production apps, PKCE and rate limits all match the docs |
+
+What changed in between: the app asks once for gaps before writing, opens a token page itself if no lifetime was found, asks for a quote about approval before saying none is needed, rejects console links that were not on a page it read, and repairs quotes credited to the wrong page. The final guide reused the research saved from an earlier run, so these fixes were tuned on Calendly and still need a test on other apps.
+
+On December 24 the guide was generated again with the later fixes. The first result lost the token lifetime: the search for approval pages matched "form submissions" and used up the page limit. Pages opened by code now have their own limit, and the lifetime check needs the time and the token in one sentence. The guide shipped in `data/checked` is the one after that fix.
+
+Calendly's pages mention no review of OAuth apps, and none says outright that there is no review. The guide says "None found, not confirmed".
+
+## Live guide compared with the docs: Zoom, December 23, 2026
+
+Chosen because Zoom reviews public apps. Same model, compared with Zoom's developer documentation.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | Wrong and marked Sourced: it gave "3 to 4 business days" as the public review time. Zoom says that about sharing a beta app |
+| Later attempts | Missed Composio's managed Zoom app because the address zoom.us was looked up as "zoom_us". One headline called the beta wait unconfirmed instead of the public one |
+| Final guide | URLs, one-hour access tokens, 90-day refresh tokens, public review stages, beta approval in 3 to 4 business days, domain verification and the Composio shortcut match the docs. Public review time: "Not confirmed", because Zoom gives none |
+
+What changed: the second model call now sees the page and heading each quote sits under, and is told that a rule about one thing does not back a claim about another. The app opens the "create an app" page if the model skips it, and the headline is told which wait it is describing.
+
+The final guide leaves out that creating an app needs the account owner, an admin or the "Zoom for developers" role, and that sharing a beta app needs security documents such as scan results.
+
+## Live guide compared with the docs: Raindrop.io, December 23, 2026
+
+Chosen as a small app with short docs, to see whether the guide admits what it cannot find. Same model.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | No wrong claim marked Sourced. It rejected the correct token URL because the quote check drops underscores, said there are no scopes when the docs only leave them out, and missed the ban on competing products |
+| Final guide | Console link, URLs, two-week access tokens, test tokens, the 120 requests a minute limit and the ban on competing products match the docs. Approval: "None found, not confirmed". Scopes: "No specific scopes are mentioned" |
+
+It does not say that Composio connects to Raindrop.io with an API key instead of OAuth, though the toolkit page it read does.
+
+## Live guide compared with the docs: Microsoft Outlook, December 24, 2026
+
+Chosen because a customer's admin often has to approve, and typed as a name instead of an address. Same model.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | Right that an admin must approve when a company restricts consent. Missed that users cannot approve most newer multitenant apps from unverified publishers when risk-based step-up consent is on. A note gave "a few business days" for verification, which was on no page |
+| Second guide | Found the publisher rule, but left the authorize and token URLs empty |
+| Final guide | URLs, 60 to 90 minute access tokens, admin approval, publisher verification and the partner account it needs match Microsoft's docs |
+
+What changed: Microsoft and Google products share a sign-in system whose rules their own pages rarely link to, so `src/search.js` lists those official pages. The app opens a page with the authorize URL if none was read, drops waiting times from notes when no page states them, and shows the source's own sentence when the model turns "users can't" into "users see a warning".
+
+The final guide leaves out the 90-day refresh token lifetime. Its note says publisher verification "takes minutes", which Microsoft says only of developers who already meet the requirements.
+
+## Live guide compared with the docs: Dropbox, December 24, 2026
+
+Run with no preparation, to see what a reviewer would get. Same model.
+
+| Attempt | Result |
+| --- | --- |
+| First guide | Right about the 500-user cap, the two-week deadline after 50 users, production review and "a few business days". The token URL was only a path, `/oauth2/token` |
+| Second guide | Full token URL, but it read other pages and lost the review time |
+| Final guide | Both are right, along with four-hour access tokens, the name rules and the Composio shortcut |
+
+What changed: half an address is completed from a page that prints it in full, or left out, and the app opens a support or review page if no page read says how long a review takes. The model does not choose the same pages every time, so two runs for one app can differ.
+
+## Could not verify
+
+- How long LinkedIn's and Discord's reviews take. Neither gives a duration on the pages read.
+- What Google's security assessment costs, and the exact size of its user cap.
+- That GitHub never reviews OAuth apps. Its steps mention no review, but nothing says so outright.
+- Whether Plausible's Stats API needs a Business plan. The docs source suggests it; the pricing page was not read.
+- Anything visible only inside a signed-in developer console.

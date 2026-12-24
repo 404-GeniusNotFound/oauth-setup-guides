@@ -1,0 +1,419 @@
+{
+  "slug": "linkedin",
+  "app": "LinkedIn",
+  "website": "https://www.linkedin.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "quote": "The LinkedIn API uses OAuth 2.0 for user authorization and API authentication."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "Sign-in and posting as a member are self-serve today. Managing company pages needs two rounds of review, and only registered organizations qualify. A rejection means starting again with a new app.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio has a managed OAuth app for this toolkit, so you can start without registering one. You still want your own app for your name on the consent screen, custom scopes or your own rate limits. Check that its scopes cover your use: the approvals below depend on the scopes.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/linkedin.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "Composio's default OAuth app shares quota across all users. Your own app gets a dedicated quota"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "You need permissions beyond what Composio's default app has approved"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 240,
+      "max": 960
+    },
+    "wait": "Not published for company pages; none to sign in and post",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "quote": ""
+        }
+      ],
+      "note": "LinkedIn describes the review but gives no duration on the pages we read. Ask LinkedIn developer support, and do not promise a launch date."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Add the sign-in and share products in the Products tab.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "The following permissions are available to all developers, and may be added via self-service"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The public, to sign in and post",
+      "needsApproval": "no",
+      "detail": "The open permissions cover profile, email and posting as the member.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Post, comment and like posts on behalf of an authenticated member."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Retrieve authenticated member's primary email address."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The public, to manage company pages",
+      "needsApproval": "yes",
+      "detail": "Development tier review first, then Standard tier with a screen recording and test credentials.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "every developer must complete an access request form(s) which LinkedIn will review"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Make sure your application has been approved for the development tier and you have fully integrated the Community Management APIs into your application."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "test credentials for our reviewers to review your application"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Prepare a screen recording/ screencast of your application that demonstrates each use case that you specified"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "app_review",
+      "detail": "Two reviews: Development tier, then Standard tier with a screen recording of every use case.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "you'll be required to complete this access request form and submit a screen recording of your app"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "business_verification",
+      "detail": "Only registered legal organizations with a commercial use qualify. Personal email addresses fail.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "only available to registered legal organizations for commercial use cases only"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "domain_verification",
+      "detail": "LinkedIn checks your organization's website and domain.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Verified organization website and domain address"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://www.linkedin.com/developers/apps",
+    "authorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+    "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+    "scopes": "Open to everyone: profile, email and w_member_social. After review: w_organization_social, r_organization_social and other company page scopes.",
+    "tokens": "Access tokens last 60 days. Programmatic refresh is for approved partners, so other users must pass through sign-in again.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+          "quote": "POST https://www.linkedin.com/oauth/v2/accessToken"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+          "quote": "GET https://www.linkedin.com/oauth/v2/authorization"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+          "quote": "Available to all developers approved for Community Management API access."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "quote": "Post, comment and like posts on behalf of an authenticated member."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "quote": "Retrieve authenticated member's primary email address."
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+          "quote": "Currently, all access tokens are issued with a 60-day lifespan."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+          "quote": "LinkedIn supports programmatic refresh tokens for all approved Marketing Developer Platform (MDP) partners."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Decide if you need company pages",
+      "detail": "Match your features to scopes. If posting as the member is enough, you can skip the reviews.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Post, comment and like posts on behalf of an authenticated member."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Create the app and verify it with your company Page",
+      "detail": "A super admin of the LinkedIn Page has to verify the app.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Ensure a super admin of the LinkedIn Page associated with your organization has verified your application."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Add the redirect URL and store the secret",
+      "detail": "It must match your integration's callback exactly.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+            "quote": "This value must match one of the Redirect URLs defined in your application configuration."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test sign-in and posting",
+      "detail": "Use an account you own, and exchange the code as soon as it arrives: it lasts 30 minutes.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+            "quote": "the authorization code has a 30-minute lifespan and must be used immediately"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Request Development tier access",
+      "detail": "An agent can draft the use case and check it against the restricted uses. You submit it from a business email address.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Personal email addresses won't pass the vetting process."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Record the Standard tier screencast",
+      "detail": "An agent can turn LinkedIn's test cases into a shot list. You record and submit.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Prepare a screen recording/ screencast of your application that demonstrates each use case that you specified"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "A rejected app cannot apply again",
+      "detail": "You must create a new app and start over, so check the restricted uses first.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "You won't be able to re-apply for Development tier access with your existing app."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Users reconnect about every 60 days",
+      "detail": "Without partner refresh tokens, send users through sign-in before day 60. If they are still logged in, the consent screen is skipped.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+            "quote": "LinkedIn supports programmatic refresh tokens for all approved Marketing Developer Platform (MDP) partners."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+            "quote": "the authorization screen is bypassed, and the member is redirected to your redirect URL"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Keep 'LinkedIn' out of the app's name and logo",
+      "detail": "It is on the checklist to complete before you submit.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Ensure that your application doesn't include any portion of the LinkedIn or Microsoft names or logos"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Do not change the app after approval without a plan",
+      "detail": "Changes to what the app does can trigger another review.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+            "quote": "Subsequent changes to your application's functionality after your application has been reviewed by LinkedIn may require re-review."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "How long each LinkedIn review takes.",
+    "Whether an AI agent that writes posts is a supported use. Check LinkedIn's restricted uses page before you apply."
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "title": "learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/linkedin.md",
+      "title": "docs.composio.dev/toolkits/linkedin.md"
+    },
+    {
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "title": "docs.composio.dev/docs/auth-configuration/custom-auth-configs"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "title": "learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "title": "learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "title": "learn.microsoft.com/en-us/linkedin/marketing/increasing-access"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+      "title": "learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens"
+    }
+  ],
+  "audit": {
+    "checked": 21,
+    "downgraded": []
+  }
+}

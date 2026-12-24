@@ -1,0 +1,531 @@
+{
+  "slug": "gmail",
+  "app": "Gmail",
+  "website": "https://mail.google.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "tested",
+    "quotes": [
+      {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+        "quote": "Expected OAuth 2 access token, login cookie or other valid authentication credential."
+      }
+    ],
+    "note": "We called the API without credentials. It answered 401 and asked for an OAuth 2 access token."
+  },
+  "verdict": "Testing takes an afternoon. Letting the public connect an agent that reads mail takes several weeks and a yearly third-party security assessment. If your agent only sends mail, a narrower scope avoids the assessment.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio has a managed OAuth app for this toolkit, so you can start without registering one. You still want your own app for your name on the consent screen, custom scopes or your own rate limits.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/gmail.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "Composio's default OAuth app shares quota across all users. Your own app gets a dedicated quota"
+        },
+        {
+          "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+          "quote": "You need permissions beyond what Composio's default app has approved"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 480,
+      "max": 2400
+    },
+    "wait": "Several weeks to read mail; up to 10 days to only send",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "quote": "the restricted scopes verification process can potentially take several weeks to complete"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "quote": "scope verification process can take up to 10 days to complete"
+        },
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf. Restricted scopes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Leave the app in Testing and add people by hand. Expect a warning screen and refresh tokens that stop after 7 days.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "is only available to users you add to the list of test users"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2",
+            "quote": "is issued a refresh token expiring in 7 days"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "One company's Google Workspace",
+      "needsApproval": "no",
+      "detail": "An app owned by that organization and marked Internal needs no Google review, though the company's administrator may have to approve it.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "The project must be owned by the organization, and its OAuth consent screen needs to be configured for an Internal user type."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "yes",
+      "detail": "Brand verification, then scope verification. To read mail through your server you also need a security assessment.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "all apps must complete the brand verification step first"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "require you to go through a scope verification process before you request the scopes from any Google Account"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "must go through a security assessment from Google-empanelled security assessors"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "user_cap",
+      "detail": "Until you are verified, only a limited number of Google accounts can grant access.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "A user cap restricts the number of Google Accounts able to grant access to your unverified app."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "domain_verification",
+      "detail": "Prove you own your domains in Search Console, using an account that owns or edits the project.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Verify ownership of your project's authorized domains within the Google Search Console."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "app_review",
+      "detail": "Google reviews your branding, scope reasons and a demo video.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient."
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "all apps must complete the brand verification step first"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "security_assessment",
+      "detail": "Applies if you store or send restricted mail data through a server, as almost every hosted agent does. Repeated at least every 12 months.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment."
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "complete a security assessment at least every 12 months"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://console.cloud.google.com/auth/branding",
+    "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+    "tokenUrl": "https://oauth2.googleapis.com/token",
+    "scopes": "gmail.send is sensitive: review, but no assessment. gmail.readonly, gmail.modify and gmail.compose are restricted: review, plus an assessment if the data reaches your servers.",
+    "tokens": "In Testing, refresh tokens expire in 7 days. A password change also ends refresh tokens that carry Gmail scopes.",
+    "endpointsEvidence": {
+      "status": "tested",
+      "quotes": [
+        {
+          "url": "https://oauth2.googleapis.com/token",
+          "quote": "The OAuth client was not found."
+        }
+      ],
+      "note": "We sent a made-up client to the token URL and got invalid_client, so the token URL is live. The authorize URL was not called."
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "https://www.googleapis.com/auth/gmail.modify Read, compose, and send emails from your Gmail account."
+        },
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf. Restricted scopes"
+        },
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "Sensitive: These scopes provide access to specific Google user data that users authorize for your app. They require additional OAuth App Verification."
+        },
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "Restricted: These scopes provide wide access to Google user data and require restricted scope OAuth App Verification."
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2",
+          "quote": "is issued a refresh token expiring in 7 days"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2",
+          "quote": "The user changed passwords and the refresh token contains Gmail scopes."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Choose the narrowest scope",
+      "detail": "List each feature with the scope it needs. If you can send without reading, use gmail.send and skip the assessment.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "you should choose the most narrowly focused scope possible and avoid requesting scopes that your app doesn't require"
+          },
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf. Restricted scopes"
+          },
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Create separate projects for testing and production",
+      "detail": "Create both in Google Cloud and enable the Gmail API in each. An agent with your gcloud login can help.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "we recommend that you have different projects for testing and production environments"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Publish a home page and privacy policy",
+      "detail": "An agent can draft both. They must sit on the same domain and explain how you use Gmail data.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "The privacy policy must be visible to users, hosted within the same domain as your application's home page"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Create a web client and store the secret",
+      "detail": "Add the exact redirect URI. If you use Composio, copy it from the auth config.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+            "quote": "The redirect URI in your OAuth app must exactly match oauth_redirect_uri in your Composio auth config."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Test the whole flow with test users",
+      "detail": "Build the consent URL, exchange the code and call the API. Do this before you submit.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "If your app is in the development or testing phases, you can leave the Publishing Status in the default setting of Testing."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Verify your domain and branding",
+      "detail": "Click Verify Branding, then Publish branding within 7 days or you have to run it again.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "The automated review usually completes in a few minutes."
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Compliant verification results are valid for 7 days."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Record the demo video and write scope reasons",
+      "detail": "An agent can write the script and the reasons. You record the consent flow in English with the client ID visible.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Show that the browser address bar of the OAuth consent screen correctly includes your app's OAuth client ID."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Submit, and watch the inbox",
+      "detail": "Google's reviewers email follow-up questions, and the review pauses until you answer.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "whether the review process is paused while we wait for your response"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Complete the security assessment",
+      "detail": "Hire an approved assessor. An agent can gather evidence and fix findings, but you sign.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "must undergo an annual security assessment from an independent, third-party assessor that is approved by Google"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "'It stopped working after a week'",
+      "detail": "That is Testing mode, not your code. Refresh tokens last 7 days until you publish the app.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2",
+            "quote": "a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Sending and reading are different projects",
+      "detail": "Sending is a sensitive scope: review takes up to 10 days. Reading is restricted: review can take several weeks, and brings the assessment if the data reaches your servers. Consider launching with send only.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf. Restricted scopes"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "scope verification process can take up to 10 days to complete"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "the restricted scopes verification process can potentially take several weeks to complete"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "must undergo an annual security assessment"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "The order is fixed",
+      "detail": "Branding must be published before you can ask for data access review.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "you must have a published branding status before you can request verification for data access"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Newer scopes are not in the published table",
+      "detail": "The live API lists 12 scopes, such as gmail.messages.readonly, that the scope guide does not classify. Check how the console labels one before you rely on it.",
+      "evidence": {
+        "status": "tested",
+        "quotes": [
+          {
+            "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+            "quote": ""
+          }
+        ],
+        "note": "We compared the API's own scope list with Google's scope guide. 12 scopes appear only in the API."
+      }
+    }
+  ],
+  "openQuestions": [
+    "What the security assessment costs. Google's pages do not give a price, so ask assessors for quotes early.",
+    "The exact size of the user cap. The page we read mentions a cap but not the number.",
+    "Whether an AI agent counts as a permitted application type for restricted scopes. Check the Gmail API policy before you build."
+  ],
+  "attempts": [
+    {
+      "what": "Called the Gmail API without credentials",
+      "result": "HTTP 401, 'Expected OAuth 2 access token'. Confirms that OAuth is needed.",
+      "date": "2026-12-23"
+    },
+    {
+      "what": "Sent a made-up client to oauth2.googleapis.com/token",
+      "result": "HTTP 401, invalid_client, 'The OAuth client was not found.' Confirms the token URL, and shows the error a wrong client ID gives.",
+      "date": "2026-12-23"
+    },
+    {
+      "what": "Read the Gmail API discovery document and compared scopes",
+      "result": "12 scopes in the API are missing from the published scope guide, so their review level is unknown.",
+      "date": "2026-12-23"
+    }
+  ],
+  "origin": "library",
+  "checkedAt": "2026-12-23",
+  "sources": [
+    {
+      "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+      "title": "gmail.googleapis.com/gmail/v1/users/me/profile"
+    },
+    {
+      "url": "https://docs.composio.dev/toolkits/gmail.md",
+      "title": "docs.composio.dev/toolkits/gmail.md"
+    },
+    {
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "title": "docs.composio.dev/docs/auth-configuration/custom-auth-configs"
+    },
+    {
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "title": "developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "title": "developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "title": "developers.google.com/workspace/gmail/api/auth/scopes"
+    },
+    {
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "developers.google.com/identity/protocols/oauth2"
+    },
+    {
+      "url": "https://oauth2.googleapis.com/token",
+      "title": "oauth2.googleapis.com/token"
+    },
+    {
+      "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+      "title": "gmail.googleapis.com/$discovery/rest?version=v1"
+    }
+  ],
+  "audit": {
+    "checked": 23,
+    "downgraded": []
+  }
+}

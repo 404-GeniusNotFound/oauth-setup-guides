@@ -1,0 +1,352 @@
+{
+  "app": "Dropbox",
+  "website": "https://www.dropbox.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+        "quote": "system requirements. URL Structure https://www.dropbox.com/oauth2/authorize"
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can start connecting your own account and up to 500 development users immediately. To connect with the general public, you must first obtain production status approval, which takes a few business days.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth available? Yes",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/dropbox.md",
+          "quote": "- **Composio-managed OAuth available?** Yes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 30,
+      "max": 60
+    },
+    "wait": "a few business days",
+    "waitEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://www.dropbox.com/developers/support",
+          "quote": "We respond to nearly all production requests within a few business days."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Development status allows you to connect your own account and a limited number of enabled additional development users up to 500 total users.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "When you first create a Dropbox API app, it’s given development status and can only be connected to your own account. You can enable a limited number of other accounts to also be connected to your app while it’s still in development mode."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "depends",
+      "detail": "Apps can link up to 50 users before triggering a two-week window to apply for and receive production status approval.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "However, once your app links 50 Dropbox users, you will have two weeks to apply for and receive production status approval before your app’s ability to link additional Dropbox users will be frozen"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "yes",
+      "detail": "Requires production status approval once reaching 50 linked users or via an early review request.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "If you want to share your app with the world, click Apply for production in the App configuration section of your app’s Settings tab in the Developer Console ."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "app_review",
+      "detail": "Apps must apply for production status and undergo review once reaching 50 linked users.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval, if you haven’t already done so."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "kind": "user_cap",
+      "detail": "Linking 50 Dropbox users initiates a two-week countdown to apply for production status before account linking freezes.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "However, once your app links 50 Dropbox users, you will have two weeks to apply for and receive production status approval before your app’s ability to link additional Dropbox users will be frozen"
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "setup": {
+    "consoleUrl": "https://www.dropbox.com/developers/apps",
+    "authorizeUrl": "https://www.dropbox.com/oauth2/authorize",
+    "tokenUrl": "https://api.dropboxapi.com/oauth2/token",
+    "scopes": "Default scopes include openid, email, profile, account_info.read, files.metadata.read, files.content.read, files.content.write, file_requests, sharing, and contacts.",
+    "tokens": "Access tokens are short-lived and expire in 14400 seconds (4 hours). Refresh tokens requested with token_access_type=offline are long-lived and do not expire automatically.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+          "quote": "https://www.dropbox.com/oauth2/authorize"
+        },
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+          "quote": "https://api.dropboxapi.com/oauth2/token"
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/dropbox.md",
+          "quote": "The default auth config requests openid, email, profile, and the read and write scopes for account_info, files.metadata, files.content, file_requests, sharing, and contacts"
+        }
+      ],
+      "note": ""
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+          "quote": "This refresh token is long-lived and won’t expire automatically. It can be stored and re-used multiple times."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create the Dropbox app",
+      "detail": "Sign in to the Dropbox App Console, click Create app, choose Scoped access, select App folder or Full Dropbox, and enter an app name.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "Sign in to Dropbox and open the Dropbox App Console."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "Click Create app and choose Scoped access."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure redirect URIs and scopes",
+      "detail": "On the Settings tab, add your exact redirect URI under OAuth 2. On the Permissions tab, check the required scopes and save.",
+      "owner": "together",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [],
+        "note": "The quoted text was not found on the cited page."
+      }
+    },
+    {
+      "title": "Store credentials securely",
+      "detail": "Copy the App key (client ID) and App secret (client secret) from the Settings tab into your application configuration.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "5. On the Settings tab, copy the App key (client ID) and App secret (client secret)."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Build the authorization flow and test",
+      "detail": "Direct users to the authorize URL with your client ID, handle the callback code, and exchange it for tokens at the token endpoint.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+            "quote": "This starts the OAuth 2.0 authorization flow. This isn’t an API call—it’s the web page that lets the user sign in to Dropbox and authorize your app."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Monitor linked users and prepare production submission",
+      "detail": "Track linked users up to the 50-user threshold. Add an app icon on the Branding tab and prepare description details on how your app uses the API.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "Before you apply, add an app icon on your app’s Branding tab. When you apply for production status, you’ll be prompted to supply additional information such as how your app uses the API."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Apply for production status",
+      "detail": "Click Apply for production in the App configuration section of your app's Settings tab once the 50-user threshold is reached.",
+      "owner": "together",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "If you want to share your app with the world, click Apply for production in the App configuration section of your app’s Settings tab in the Developer Console ."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "App Naming Restrictions",
+      "detail": "The app name cannot include the word 'Dropbox', any product names, begin with 'drop', or be similar in sound or spelling.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/branding-guide",
+            "quote": "Be creative :) But, the name shouldn’t include the word “Dropbox” or any Dropbox product names. It can’t begin with “drop”, be similar to Dropbox in sound or spelling"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Exact Redirect URI Match",
+      "detail": "The redirect URI must exactly match the URI registered under OAuth 2 on your app's Settings tab.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config, or Dropbox rejects the OAuth flow."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Production Name Lock",
+      "detail": "Once an app is approved for production status, you cannot change its name.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+            "quote": "Once your app is approved for production status, any number of Dropbox users can link to your app. Keep in mind that once your app has production status, you can’t change its name."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [],
+  "slug": "dropbox",
+  "origin": "live",
+  "checkedAt": "2026-12-24",
+  "attempts": [],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/dropbox.md",
+      "title": "Dropbox"
+    },
+    {
+      "url": "https://www.dropbox.com/developers",
+      "title": "DBX Platform for Developers - Dropbox"
+    },
+    {
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/overview",
+      "title": "Overview | Dropbox API Documentation"
+    },
+    {
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+      "title": "Authorization | Dropbox API Documentation"
+    },
+    {
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+      "title": "DBX Platform developer guide | Dropbox API Documentation"
+    },
+    {
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/branding-guide",
+      "title": "Developer branding guide | Dropbox API Documentation"
+    },
+    {
+      "url": "https://dash.dropbox.com/resources/how-ai-document-analysis-works",
+      "title": "How AI Document Analysis Speeds Up Reviews | Dropbox Dash"
+    },
+    {
+      "url": "https://www.dropbox.com/developers/support",
+      "title": "DBX Platform Developer Community & Support - Dropbox"
+    }
+  ],
+  "audit": {
+    "checked": 20,
+    "downgraded": [
+      "steps.1: The quoted text was not found on the cited page."
+    ],
+    "rejectedQuotes": [
+      "auth: The quoted text was not found on the cited page. https://docs.composio.dev/toolkits/dropbox.md \"- **Auth:** OAUTH2\"",
+      "steps.1: The quoted text was not found on the cited page. https://docs.composio.dev/toolkits/dropbox.md \"6. In the OAuth 2 section, under Redirect URIs, add your redirect URI. 7. On the Permissions tab, check the scopes your auth config will request and save.\""
+    ],
+    "repairedQuotes": [
+      "steps.3: https://docs.composio.dev/dropbox-api/docs/get-started/authorization \"This starts the OAuth 2.0 authorization flow. This isn’t an API call—it’s the web page that lets the user sign in to Dropbox and authorize your app.\" -> https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization \"This starts the OAuth 2.0 authorization flow. This isn’t an API call—it’s the web page that lets the user sign in to Dropbox and authorize your app.\""
+    ]
+  }
+}
