@@ -190,6 +190,37 @@ const FOR_TESTING = /test|sandbox|develop/i;
  * Silence is not proof: "no approval" stays sourced only if a quote speaks about approval.
  * For the developer's own testing, a quote about a test or development mode is enough.
  */
+// "Not required for private apps" says nothing about the public.
+const ONLY_SOME = /private|internal|test|development|sandbox|custom|unlisted|personal|own (?:use|account)|single|fewer|less than|up to|until|unless|under \d/i;
+const LISTING = /certif|listing|directory|marketplace|app store/i;
+/** The provider's own sentence saying that its app review, certification or listing is optional. */
+export function optionalReviewQuote(pages) {
+  for (const p of pages) {
+    for (const s of p.text.split(/(?<=[.!?])\s+|\n+/)) {
+      if (s.length > 25 && s.length < 400 && !ONLY_SOME.test(s) && /(?:certif\w*|listing|publishing|app review|submitting your (?:app|integration))\b[^.]{0,80}\b(?:is|are)(?:n['’]t| not| only)?\s+(?:optional|required to|mandatory)/i.test(s) && (/optional/i.test(s) || /(?:n['’]t| not) (?:required|mandatory)/i.test(s))) return { url: p.url, quote: s.trim() };
+    }
+  }
+  return null;
+}
+
+/** An optional listing or certification does not stand between an app and the public, whatever the model made of it. */
+export function checkOptionalReview(guide, pages, audit) {
+  const open = guide.paths.find((p) => /public|anyone|everyone/i.test(p.audience));
+  const gates = guide.gates.filter((x) => x.kind === "app_review" && LISTING.test(x.detail));
+  if (!open || (!gates.length && !(open.needsApproval !== "no" && LISTING.test(open.detail)))) return;
+  if (guide.gates.some((x) => x.kind === "app_review" && !gates.includes(x))) return; // another review does apply
+  const quote = optionalReviewQuote(pages);
+  if (!quote) return;
+  guide.gates = guide.gates.filter((x) => !gates.includes(x));
+  open.needsApproval = "no";
+  open.detail = "The provider says its certification or listing is optional, so it is not needed to connect users.";
+  open.evidence = { status: "sourced", quotes: [quote], note: "" };
+  const { time } = guide;
+  time.wait = time.waitEvidence.status === "sourced" ? `None required. Optional listing: ${time.wait}` : "None required. Listing is optional";
+  time.waitEvidence = { status: "sourced", quotes: [quote, ...time.waitEvidence.quotes], note: "" };
+  audit.downgraded.push("gates: The provider calls its review optional, so it is not counted as a hurdle.");
+}
+
 export function checkApproval(guide, audit) {
   for (const p of guide.paths) {
     // "Approval needed" beside "no approval step was found": the explanation is the honest half.

@@ -182,3 +182,16 @@ The scopes are right but marked Uncertain, because the quote given for them was 
 - That GitHub never reviews OAuth apps. Its steps mention no review, but nothing says so outright.
 - Whether Plausible's Stats API needs a Business plan. The docs source suggests it; the pricing page was not read.
 - Anything visible only inside a signed-in developer console, except Raindrop.io's.
+
+## Final live check: Todoist, December 25, 2026
+
+Todoist was generated once on the hosted app, as a reviewer would do it. It took 112 seconds, including about 50 seconds of waiting while the AI service was busy.
+
+| Found | Result |
+| --- | --- |
+| The verdict said a 10 business day review stands between the developer and the general public | Wrong. Todoist says certification is optional and mainly gives an integration more visibility |
+| Token URL | Tested: `invalid_client` |
+
+What changed: when the provider's own page says its certification or listing is optional, code no longer counts it as a hurdle and quotes that line. Sentences limited to some apps, such as private or test apps, do not count.
+
+How it was checked: the new rule corrected the saved faulty guide using the live Todoist page. A full new run did not open that page, so it said that no public review step was found and that this is not confirmed. That is less useful, but not wrong.

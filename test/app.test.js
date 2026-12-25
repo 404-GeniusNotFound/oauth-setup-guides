@@ -9,7 +9,7 @@ import { generate, APPROVAL_PAGE } from "../src/pipeline.js";
 import { assertAllowed, isPublic, markdownCopy, postForm, readPage } from "../src/reader.js";
 import { createApp } from "../src/server.js";
 import { difficulty, claims, DraftGuide } from "../src/schema.js";
-import { quoteOnPage, verifyQuotes, checkApproval, checkConsole, checkNotes, checkStrength, completeEndpoints, termsOnPage, statesLifetime, statesAuthorizeUrl, statesReviewTime, closestText, sectionOf, wordsElsewhere } from "../src/verify.js";
+import { quoteOnPage, verifyQuotes, checkApproval, checkOptionalReview, optionalReviewQuote, checkConsole, checkNotes, checkStrength, completeEndpoints, termsOnPage, statesLifetime, statesAuthorizeUrl, statesReviewTime, closestText, sectionOf, wordsElsewhere } from "../src/verify.js";
 import { library, slugify, find } from "../src/store.js";
 import { findDocs, site, toolkitNames } from "../src/search.js";
 import { replay } from "../scripts/replay.js";
@@ -450,4 +450,24 @@ test("a page built in the browser is read from its Markdown copy", async () => {
   await assert.rejects(readPage("https://acme.test/docs/oauth", undefined, site(false)), /No readable text/);
   assert.equal(asked.length, 4);
   await assert.rejects(readPage("https://acme.test/x", undefined, async () => { throw new Error("The site answered 403"); }), /403/);
+});
+
+test("an optional listing is not a hurdle, a required review still is", () => {
+  const make = () => ({ ...draft(), time: { handsOnMinutes: { min: 1, max: 2 }, wait: "10 business days", waitEvidence: src("We respond within 10 business days") }, paths: [{ audience: "The general public", needsApproval: "yes", detail: "Certification takes 10 days.", evidence: unsure }], gates: [{ kind: "app_review", detail: "Certification for the directory.", evidence: unsure }] });
+  const optional = [{ url: "https://acme.test/list", text: "Get seen. Submitting your app for certification is optional and gives it more visibility." }];
+  const g = make();
+  checkOptionalReview(g, optional, { downgraded: [] });
+  assert.deepEqual([g.gates.length, g.paths[0].needsApproval, g.paths[0].evidence.status], [0, "no", "sourced"]);
+  assert.match(g.time.wait, /None required.*10 business days/);
+  assert.ok(quoteOnPage(g.paths[0].evidence.quotes[0].quote, optional[0].text));
+
+  const required = make();
+  checkOptionalReview(required, [{ url: "https://acme.test/list", text: "Certification is required to connect other users. The state parameter is optional." }], { downgraded: [] });
+  assert.equal(required.gates.length, 1);
+  const both = make();
+  both.gates.push({ kind: "app_review", detail: "Restricted scopes are reviewed.", evidence: unsure });
+  checkOptionalReview(both, optional, { downgraded: [] });
+  assert.equal(both.gates.length, 2);
+  assert.equal(optionalReviewQuote([{ url: "https://acme.test", text: "App review is not required for private apps. Certification is optional until you reach 50 users." }]), null);
+  assert.equal(optionalReviewQuote([{ url: "https://acme.test", text: "Certification is not required to share the integration with users." }]).url, "https://acme.test");
 });
