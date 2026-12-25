@@ -1,0 +1,343 @@
+{
+  "app": "Airtable",
+  "website": "https://airtable.com",
+  "auth": "oauth2",
+  "authEvidence": {
+    "status": "sourced",
+    "quotes": [
+      {
+        "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+        "quote": "OAuth integrations allow you to register with Airtable so that users may grant you the ability to access Airtable's API on their behalf via the OAuth grant flow."
+      }
+    ],
+    "note": ""
+  },
+  "verdict": "You can start immediately, and you must add a support email, privacy policy URL, and terms of service URL to enable other users. No public review step was found but the provider does not rule one out.",
+  "shortcut": {
+    "available": "yes",
+    "detail": "Composio-managed OAuth is available for Airtable.",
+    "evidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://docs.composio.dev/toolkits/airtable.md",
+          "quote": "Composio-managed OAuth available? Yes"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "time": {
+    "handsOnMinutes": {
+      "min": 15,
+      "max": 45
+    },
+    "wait": "None found, not confirmed",
+    "waitEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "No waiting time or review process is mentioned in the provider documentation."
+    }
+  },
+  "paths": [
+    {
+      "audience": "You and your testers",
+      "needsApproval": "no",
+      "detail": "Register an integration at /create/oauth and connect immediately with your own account.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "You can access the OAuth integrations panel at /create/oauth. From here you can register new integrations, and see a summary of previously created integrations and their possible scopes."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    },
+    {
+      "audience": "A customer's workspace",
+      "needsApproval": "depends",
+      "detail": "Requires adding a Privacy Policy URL, Terms of Service URL, and Support Email. Enterprise workspaces may also require admins to allow the Client ID.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "Privacy policy URL (required to share integration)"
+          },
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "Terms of service URL (required to share integration)"
+          }
+        ],
+        "note": "Reviewer pass: Enterprise workspaces requiring admins to allow the Client ID is not supported by the evidence."
+      }
+    },
+    {
+      "audience": "The general public",
+      "needsApproval": "no",
+      "detail": "Any user can connect once the metadata (Privacy Policy, TOS, Support Email) is added to the integration settings, as there is no review queue.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "After your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your integration (via the management page at /create/oauth). This will enable other users to authorize your integration."
+          }
+        ],
+        "note": "No approval step was found, but no quote says that none is needed."
+      }
+    }
+  ],
+  "gates": [],
+  "setup": {
+    "consoleUrl": "https://airtable.com/create/oauth",
+    "authorizeUrl": "https://airtable.com/oauth2/v1/authorize",
+    "tokenUrl": "https://airtable.com/oauth2/v1/token",
+    "scopes": "data.records:read, data.records:write, data.recordComments:read, data.recordComments:write, schema.bases:read, schema.bases:write, user.email:read",
+    "tokens": "Access tokens expire after 60 minutes. Refresh tokens are valid for 60 days.",
+    "endpointsEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "quote": "GET https://airtable.com/oauth2/v1/authorize"
+        },
+        {
+          "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "quote": "POST to https://airtable.com/oauth2/v1/token using the grant code from the authorization request."
+        }
+      ],
+      "note": ""
+    },
+    "scopesEvidence": {
+      "status": "uncertain",
+      "quotes": [],
+      "note": "The quoted text was not found on the cited page."
+    },
+    "tokensEvidence": {
+      "status": "sourced",
+      "quotes": [
+        {
+          "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "quote": "Access tokens expire after 60 minutes."
+        },
+        {
+          "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "quote": "Refresh tokens are valid for 60 days."
+        }
+      ],
+      "note": ""
+    }
+  },
+  "steps": [
+    {
+      "title": "Create OAuth integration",
+      "detail": "Open the Airtable OAuth integrations panel at /create/oauth and click Register new OAuth integration.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "You can access the OAuth integrations panel at /create/oauth. From here you can register new integrations, and see a summary of previously created integrations and their possible scopes."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Configure redirect URI and scopes",
+      "detail": "Set your redirect URI and select the necessary permission scopes for your integration.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "Give your integration a unique name and register a valid redirect URL and click ‘Register integration’."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Generate client secret",
+      "detail": "Navigate to your integration's management page and click Generate client secret if issuing token requests from a server.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "To generate a client secret, navigate to your integration’s management page and click “Generate client secret”."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Build authorization request",
+      "detail": "Construct the authorization request to GET https://airtable.com/oauth2/v1/authorize with PKCE parameters code_challenge and state.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+            "quote": "GET https://airtable.com/oauth2/v1/authorize"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Exchange grant code for tokens",
+      "detail": "POST to https://airtable.com/oauth2/v1/token within 10 minutes using the grant code and code_verifier.",
+      "owner": "agent",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+            "quote": "After a successful authorization request, POST to https://airtable.com/oauth2/v1/token using the grant code from the authorization request."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Publish for public users",
+      "detail": "Add a support email, privacy policy URL, and terms of service URL to enable other users to authorize your integration.",
+      "owner": "you",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "After your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your integration (via the management page at /create/oauth). This will enable other users to authorize your integration."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "nuances": [
+    {
+      "title": "Redirect URI Constraints",
+      "detail": "Redirect URIs must use HTTPS (except localhost which may use HTTP), cannot contain wildcards, userinfo, raw IP addresses (unless localhost), or open redirects.",
+      "evidence": {
+        "status": "uncertain",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+            "quote": "Redirect URIs must use the HTTPS scheme. Localhost URIs are an exception, and may use the HTTP scheme."
+          }
+        ],
+        "note": "Reviewer pass: The restriction regarding wildcards is not mentioned in the passage."
+      }
+    },
+    {
+      "title": "Client Secret is Unrecoverable",
+      "detail": "Client secrets are not stored by Airtable and cannot be recovered if lost; you must copy them immediately upon generation.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+            "quote": "Note that the client secret is not recoverable, as Airtable does not store a copy of your client secret."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Token Refresh Invalidation",
+      "detail": "When a refresh token is exchanged for an access token, the previous access and refresh tokens are invalidated and new ones are returned.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+            "quote": "When a refresh token is exchanged for an access token, the previous access and refresh tokens are invalidated and new tokens are returned."
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "title": "Rate Limits",
+      "detail": "The API is limited to 5 requests per second per base, returning a 429 status code if exceeded.",
+      "evidence": {
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://airtable.com/developers/web/api/rate-limits.md",
+            "quote": "The API is limited to 5 requests per second per base."
+          }
+        ],
+        "note": ""
+      }
+    }
+  ],
+  "openQuestions": [
+    "Does Airtable review or approve apps before other people can connect? The pages read do not say, so ask its developer support."
+  ],
+  "slug": "airtable",
+  "origin": "live",
+  "checkedAt": "2026-12-25",
+  "attempts": [
+    {
+      "what": "Sent a made-up client to airtable.com/oauth2/v1/token",
+      "result": "HTTP 401, \"invalid_client: Invalid client credentials.\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-25",
+      "confirms": "tokenUrl"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.composio.dev/toolkits/airtable.md",
+      "title": "Airtable"
+    },
+    {
+      "url": "https://airtable.com/developers/web/llms.txt",
+      "title": "Airtable Web API"
+    },
+    {
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "title": "OAuth reference"
+    },
+    {
+      "url": "https://airtable.com/developers/web/api/scopes.md",
+      "title": "Scopes"
+    },
+    {
+      "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+      "title": "OAuth integrations"
+    },
+    {
+      "url": "https://airtable.com/developers/web/api/rate-limits.md",
+      "title": "Rate Limits"
+    },
+    {
+      "url": "https://airtable.com/developers/web/api/create-records.md",
+      "title": "Create records"
+    }
+  ],
+  "audit": {
+    "checked": 18,
+    "downgraded": [
+      "setup.scopes: The quoted text was not found on the cited page.",
+      "paths.0: No approval step was found, but no quote says that none is needed.",
+      "paths.2: No approval step was found, but no quote says that none is needed.",
+      "paths.1: Reviewer pass: Enterprise workspaces requiring admins to allow the Client ID is not supported by the evidence.",
+      "nuances.0: Reviewer pass: The restriction regarding wildcards is not mentioned in the passage."
+    ],
+    "rejectedQuotes": [
+      "setup.scopes: The quoted text was not found on the cited page. https://airtable.com/developers/web/api/scopes.md \"data.records:read\"",
+      "setup.scopes: The quoted text was not found on the cited page. https://airtable.com/developers/web/api/scopes.md \"data.records:write\""
+    ],
+    "repairedQuotes": []
+  }
+}

@@ -6,7 +6,7 @@ import path from "node:path";
 import { ApiError } from "@google/genai";
 import { probeToken, readAnswer } from "../src/probe.js";
 import { generate, APPROVAL_PAGE } from "../src/pipeline.js";
-import { assertAllowed, isPublic, postForm } from "../src/reader.js";
+import { assertAllowed, isPublic, markdownCopy, postForm, readPage } from "../src/reader.js";
 import { createApp } from "../src/server.js";
 import { difficulty, claims, DraftGuide } from "../src/schema.js";
 import { quoteOnPage, verifyQuotes, checkApproval, checkConsole, checkNotes, checkStrength, completeEndpoints, termsOnPage, statesLifetime, statesAuthorizeUrl, statesReviewTime, closestText, sectionOf, wordsElsewhere } from "../src/verify.js";
@@ -432,4 +432,21 @@ test("a known review is not also listed as unknown, and a docs page is not the c
   g.setup.consoleUrl = url;
   checkConsole(g, [{ ...PAGE, links: [url] }], { downgraded: [] });
   assert.equal(g.setup.consoleUrl, "");
+});
+
+test("a page built in the browser is read from its Markdown copy", async () => {
+  assert.equal(markdownCopy("https://acme.test/docs/oauth/?a=1#x"), "https://acme.test/docs/oauth.md?a=1");
+  assert.equal(markdownCopy("https://acme.test/"), null);
+  assert.equal(markdownCopy("https://acme.test/docs/oauth.md"), null);
+  const empty = Object.assign(new Error("No readable text"), { emptyPage: true });
+  const asked = [];
+  const site = (has) => async (u) => {
+    asked.push(u);
+    if (u.endsWith(".md") && has) return { url: u, text: "OAuth" };
+    throw u.endsWith(".md") ? new Error("The site answered 404") : empty;
+  };
+  assert.equal((await readPage("https://acme.test/docs/oauth", undefined, site(true))).url, "https://acme.test/docs/oauth.md");
+  await assert.rejects(readPage("https://acme.test/docs/oauth", undefined, site(false)), /No readable text/);
+  assert.equal(asked.length, 4);
+  await assert.rejects(readPage("https://acme.test/x", undefined, async () => { throw new Error("The site answered 403"); }), /403/);
 });

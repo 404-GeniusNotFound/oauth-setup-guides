@@ -52,8 +52,27 @@ const linksOf = (s, base) => {
 
 const MAX_BYTES = 3_000_000;
 
+/** Where a docs site may keep a plain copy of a page that is built in the browser. */
+export const markdownCopy = (raw) => {
+  const u = new URL(raw);
+  if (u.pathname === "/" || /\.\w{2,5}$/.test(u.pathname)) return null;
+  u.pathname = `${u.pathname.replace(/\/$/, "")}.md`;
+  u.hash = "";
+  return String(u);
+};
+
 /** Fetch a public page. Returns {url, title, text, links}; throws a short reason when it cannot. */
-export async function readPage(raw, signal) {
+export async function readPage(raw, signal, fetchPage = readOnce) {
+  try {
+    return await fetchPage(raw, signal);
+  } catch (e) {
+    const copy = e.emptyPage && markdownCopy(raw);
+    if (!copy) throw e;
+    return fetchPage(copy, signal).then((p) => ({ ...p, asked: raw }), () => { throw e; });
+  }
+}
+
+async function readOnce(raw, signal) {
   let url = assertAllowed(raw);
   const limit = AbortSignal.any([AbortSignal.timeout(20_000), ...(signal ? [signal] : [])]);
   for (let hop = 0; hop < 6; hop++) {
@@ -76,7 +95,7 @@ export async function readPage(raw, signal) {
     }
     const body = Buffer.concat(chunks).toString("utf8");
     const text = toText(body).trim();
-    if (text.length < 300) throw new Error("No readable text; the page is probably built in the browser");
+    if (text.length < 300) throw Object.assign(new Error("No readable text; the page is probably built in the browser"), { emptyPage: true });
     const title = decode(body.match(/<title[^>]*>([^<]*)/i)?.[1] ?? body.match(/^(?:title:|#)\s*(.+)$/m)?.[1] ?? "").replace(/^#+\s*/, "").trim();
     return { url: String(url), asked: raw, title: title || String(url), text, links: linksOf(body, url) };
   }

@@ -62,7 +62,7 @@ export function toolkitNames(input) {
 
 const entrances = (host) => {
   const s = site(host);
-  return [`https://${host}/llms.txt`, `https://${host}/`, `https://${s}/developers`, `https://${s}/docs`, ...["docs", "developers", "developer", "api"].flatMap((d) => [`https://${d}.${s}/llms.txt`, `https://${d}.${s}/`])];
+  return [`https://${host}/llms.txt`, `https://${host}/`, `https://${s}/developers`, `https://${s}/docs`, `https://${s}/developers/llms.txt`, `https://${s}/docs/llms.txt`, ...["docs", "developers", "developer", "api"].flatMap((d) => [`https://${d}.${s}/llms.txt`, `https://${d}.${s}/`])];
 };
 
 /** input: what the visitor typed. guess: {websites, pages} from the model. Returns [{url, title}], best first. */

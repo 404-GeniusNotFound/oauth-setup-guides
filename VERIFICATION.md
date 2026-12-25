@@ -30,7 +30,7 @@ On December 24, 2026 the app's own check (`npm run probe`) sent a made-up client
 
 | Provider | Answer |
 | --- | --- |
-| Gmail, Notion, Zoom, Dropbox | `invalid_client` |
+| Gmail, Notion, Zoom, Dropbox, Airtable | `invalid_client` |
 | LinkedIn | `invalid_request`, authorization code not found |
 | Microsoft Outlook | `invalid_grant`, malformed request |
 | Discord | 400, the client ID has the wrong format |
@@ -62,7 +62,7 @@ This shows that the addresses are live OAuth endpoints. It does not test a real 
 
 ## Who did the live-guide checks
 
-Claude Code compared each of the six live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. The first Dropbox and HubSpot guides are the ones that show an unprepared result from a nearly final version.
+Claude Code compared each of the seven live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. The first Dropbox, HubSpot and Airtable guides are the ones that show an unprepared result from a nearly final version.
 
 ## Live guide compared with the docs: Calendly, December 23, 2026
 
@@ -141,6 +141,19 @@ Run with no preparation. Same model.
 | Final guide | Both are fixed and the rest still matches |
 
 The final guide calls the Composio shortcut uncertain because the model gave no quote for it, though the toolkit page says that managed OAuth is available.
+
+## Live guide compared with the docs: Airtable, December 25, 2026
+
+Run on the deployed site with no preparation. Same model.
+
+| Attempt | Result |
+| --- | --- |
+| First guide, 50 seconds | Nothing wrong marked Sourced, but thin. It had no authorize URL, token URL or token lifetime, and said so |
+| Final guide | URLs, 60-minute access tokens, 60-day refresh tokens, PKCE, redirect rules, the rate limit, and the support email, privacy policy and terms needed before other users can connect all match the docs |
+
+What changed: Airtable builds its docs in the browser, so the pages looked empty. The app now tries the Markdown copy that many docs sites keep at the same address plus `.md`, and looks for `llms.txt` under `/developers` and `/docs`.
+
+The scopes are right but marked Uncertain, because the quote given for them was not on the cited page.
 
 ## Could not verify
 
