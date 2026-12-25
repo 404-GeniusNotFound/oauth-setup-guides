@@ -273,7 +273,7 @@
     {
       "what": "Sent a made-up client to auth.calendly.com/oauth/token",
       "result": "HTTP 400, \"invalid_request: Missing required parameter: code_verifier.\". The token URL is live and checks what it is sent. It asked for a PKCE code_verifier, so plan to use PKCE.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "confirms": "tokenUrl"
     }
   ],

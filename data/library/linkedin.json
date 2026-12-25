@@ -385,7 +385,7 @@
     {
       "what": "Sent a made-up client to www.linkedin.com/oauth/v2/accessToken",
       "result": "HTTP 401, \"invalid_request: Unable to retrieve access token: authorization code not found\". The token URL is live and checks what it is sent.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "confirms": "tokenUrl"
     }
   ],

@@ -12,7 +12,7 @@
     ],
     "note": ""
   },
-  "verdict": "You can create an app instantly for personal testing using a test token directly from the settings console. No public review step was found but the provider does not rule one out.",
+  "verdict": "You can register an app and connect your own account the same day. We did both, with no review. The docs do not say whether other people's accounts need one.",
   "shortcut": {
     "available": "no",
     "detail": "Composio-managed OAuth available? N/A",
@@ -36,23 +36,18 @@
     "waitEvidence": {
       "status": "uncertain",
       "quotes": [],
-      "note": "No review waiting time is mentioned in the documentation; app registration is instantaneous."
+      "note": "No review or waiting time is mentioned in the docs, and none appeared when we registered an app. We connected only the owner's account."
     }
   },
   "paths": [
     {
       "audience": "You and your testers",
       "needsApproval": "no",
-      "detail": "You can create an app instantly or use a test token directly from the settings console for personal testing.",
+      "detail": "Register an app and connect your own account right away, or copy a test token from the app's settings.",
       "evidence": {
-        "status": "sourced",
-        "quotes": [
-          {
-            "url": "https://developer.raindrop.io/v1/authentication/token.md",
-            "quote": "If you just want to test your application, or do not plan to access any data except yours account you don't need to make all of those steps."
-          }
-        ],
-        "note": ""
+        "status": "tested",
+        "quotes": [],
+        "note": "We registered an app and connected its owner's account with no review step. Tried on 2026-12-25."
       }
     },
     {
@@ -91,8 +86,8 @@
     "consoleUrl": "https://app.raindrop.io/settings/integrations",
     "authorizeUrl": "https://raindrop.io/oauth/authorize",
     "tokenUrl": "https://raindrop.io/oauth/access_token",
-    "scopes": "No specific scopes are mentioned in the documentation.",
-    "tokens": "Access tokens expire after two weeks, and refresh tokens can be used to request new ones.",
+    "scopes": "There are none to choose. The permission screen asks for full access to the user's account.",
+    "tokens": "Access tokens last two weeks. Refreshing gives a new access token and keeps the same refresh token.",
     "endpointsEvidence": {
       "status": "sourced",
       "quotes": [
@@ -116,9 +111,9 @@
       "note": ""
     },
     "scopesEvidence": {
-      "status": "uncertain",
+      "status": "tested",
       "quotes": [],
-      "note": "No scopes are mentioned in the authentication documentation."
+      "note": "The permission screen said the app requests \"full access to your account\". Tried on 2026-12-25."
     },
     "tokensEvidence": {
       "status": "sourced",
@@ -128,38 +123,28 @@
           "quote": "For security reasons access tokens (except \"test tokens\") will expire after two weeks."
         }
       ],
-      "note": ""
+      "note": "We also tried it: expires_in was 1209599 seconds, and the refresh token did not change."
     }
   },
   "steps": [
     {
       "title": "Create your application",
-      "detail": "Log into the App Management Console to create your application and obtain your unique Client ID and Client Secret.",
+      "detail": "In the App Management Console, click Create new app, name it and accept the API terms. The Client ID and Client Secret appear at once.",
       "owner": "you",
       "evidence": {
-        "status": "sourced",
-        "quotes": [
-          {
-            "url": "https://developer.raindrop.io/v1/authentication/token.md",
-            "quote": "Before getting started, developers need to create their applications in App Management Console and configure a valid OAuth redirect URL."
-          }
-        ],
-        "note": ""
+        "status": "tested",
+        "quotes": [],
+        "note": "We created an app this way. Tried on 2026-12-25."
       }
     },
     {
-      "title": "Configure redirect URL",
-      "detail": "Set up a valid OAuth redirect URL in your application settings in the console.",
+      "title": "Save the redirect URL, description and site",
+      "detail": "Open the app's settings and fill in Redirect URI, Description and Site together. The form does not save while Description or Site is empty. http://localhost works for development.",
       "owner": "together",
       "evidence": {
-        "status": "sourced",
-        "quotes": [
-          {
-            "url": "https://developer.raindrop.io/v1/authentication/token.md",
-            "quote": "Before getting started, developers need to create their applications in App Management Console and configure a valid OAuth redirect URL."
-          }
-        ],
-        "note": ""
+        "status": "tested",
+        "quotes": [],
+        "note": "With Description and Site empty, nothing was saved. With both filled in, it saved. Tried on 2026-12-25."
       }
     },
     {
@@ -174,7 +159,7 @@
             "quote": "Direct the user to our authorization URL with specified request parameters."
           }
         ],
-        "note": ""
+        "note": "We also ran this step with a real app and it worked."
       }
     },
     {
@@ -189,7 +174,7 @@
             "quote": "Once you have the authorization code, you can exchange it for the access_token by doing a POST request with all required body parameters as JSON:"
           }
         ],
-        "note": ""
+        "note": "We also ran this step with a real app and it worked."
       }
     },
     {
@@ -210,6 +195,24 @@
   ],
   "nuances": [
     {
+      "title": "Incorrect redirect_uri",
+      "detail": "This error can mean that the redirect URL was never saved. Reopen the app's settings, and fill in Description and Site as well.",
+      "evidence": {
+        "status": "tested",
+        "quotes": [],
+        "note": "We got this error until those two fields were filled in. Tried on 2026-12-25."
+      }
+    },
+    {
+      "title": "Token errors arrive as HTTP 200",
+      "detail": "A wrong code or secret returned HTTP 200 with an errorMessage, although the docs show a 400. Check that access_token is present, not the status code.",
+      "evidence": {
+        "status": "tested",
+        "quotes": [],
+        "note": "A made-up code returned HTTP 200 and \"Incorrect code\". Tried on 2026-12-25."
+      }
+    },
+    {
       "title": "Rate limiting",
       "detail": "For requests using OAuth, you can make up to 120 requests per minute per authenticated user.",
       "evidence": {
@@ -220,7 +223,7 @@
             "quote": "For requests using OAuth, you can make up to 120 requests per minute per authenticated user."
           }
         ],
-        "note": ""
+        "note": "The docs say 120. When we called the API, its x-ratelimit-limit header said 240. Plan for the lower number."
       }
     },
     {
@@ -239,14 +242,36 @@
     }
   ],
   "openQuestions": [
-    "What are the exact character limits or formatting rules for redirect URIs?",
-    "Are separate test and live applications supported in the console?",
-    "Does Raindrop.io review or approve apps before other people can connect? The pages read do not say, so ask its developer support."
+    "Does Raindrop.io review or approve apps before other people can connect? The pages read do not say, and we connected only the app owner's account.",
+    "Is there a limit on how many accounts one app can connect? The docs mention a maximum token limit without giving the number."
   ],
   "slug": "raindrop-io",
   "origin": "live",
-  "checkedAt": "2026-12-23",
-  "attempts": [],
+  "checkedAt": "2026-12-25",
+  "attempts": [
+    {
+      "what": "Registered an OAuth app by following this guide",
+      "result": "It worked with no review. The guide had left out the API terms, and that Description and Site must be filled in before the redirect URL saves. Both are in the steps now.",
+      "date": "2026-12-25",
+      "confirms": "setup"
+    },
+    {
+      "what": "Signed in and exchanged the code for a token",
+      "result": "It worked. The state value came back unchanged. A form-encoded request was accepted, although the docs ask for JSON.",
+      "date": "2026-12-25"
+    },
+    {
+      "what": "Called the API, refreshed the token and called it again",
+      "result": "All worked. The first access token still worked right after the refresh.",
+      "date": "2026-12-25"
+    },
+    {
+      "what": "Sent a made-up client to raindrop.io/oauth/access_token",
+      "result": "HTTP 200, \"client_id or client_secret is invalid\". The token URL is live and checks what it is sent.",
+      "date": "2026-12-25",
+      "confirms": "tokenUrl"
+    }
+  ],
   "sources": [
     {
       "url": "https://docs.composio.dev/toolkits/raindrop.md",

@@ -315,7 +315,7 @@
     {
       "what": "Sent a made-up client to discord.com/api/oauth2/token",
       "result": "HTTP 400, \"{\"client_id\":[\"Value \\\"made-up-client\\\" is not snowflake.\"]}\". The token URL is live and checks what it is sent.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "confirms": "tokenUrl"
     }
   ],

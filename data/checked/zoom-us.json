@@ -287,7 +287,7 @@
     {
       "what": "Sent a made-up client to zoom.us/oauth/token",
       "result": "HTTP 400, \"invalid_client: Invalid client_id or client_secret\". The token URL is live and checks what it is sent.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "confirms": "tokenUrl"
     }
   ],

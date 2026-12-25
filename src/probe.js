@@ -12,10 +12,12 @@ export function readAnswer(status, body) {
   } catch {
     return null;
   }
-  if (status < 400 || status >= 500 || !data || typeof data !== "object") return null;
+  if (status >= 500 || status === 404 || !data || typeof data !== "object") return null;
+  // Some providers report errors with HTTP 200, so there the message has to name the client.
+  if (status < 400 && !(typeof data.errorMessage === "string" && /client_id|client_secret/i.test(data.errorMessage))) return null;
   const code = typeof data.error === "string" ? data.error : "";
-  if (!OAUTH_ERROR.test(code) && !(status !== 404 && "client_id" in data)) return null;
-  const detail = [data.error_description, data.reason, data.message].find((x) => typeof x === "string") ?? (code ? "" : JSON.stringify(data));
+  if (!OAUTH_ERROR.test(code) && !("client_id" in data) && status >= 400) return null;
+  const detail = [data.error_description, data.reason, data.errorMessage, data.message].find((x) => typeof x === "string") ?? (code ? "" : JSON.stringify(data));
   const said = [code, detail.replace(/\s*(Trace ID|Correlation ID|Timestamp|request_id):?[\s\S]*$/i, "")].filter(Boolean).join(": ").slice(0, 160);
   return { said, pkce: /code_verifier|code_challenge|pkce/i.test(body) };
 }

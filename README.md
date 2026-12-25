@@ -52,6 +52,10 @@ Failed claims are shown as Uncertain with the reason. They are not hidden.
 - **Thinking.** Research and fact-checking ask for `high`. Writing uses `medium`; naming sites and the headline use `low`.
 - **Limit.** 5 live guides a day in total, set by `RATE_PER_DAY`.
 
+## What a real attempt taught us
+
+We followed our own Raindrop.io guide, which had been compared with the docs, and got stuck. The console will not save a redirect URL until two other fields are filled in, and the docs do not say so. Sign-in then fails with "Incorrect redirect_uri". Token errors also come back as HTTP 200, where the docs show 400. The guide now covers both. Reading the docs gives a good first guide; attempting the setup finds what the docs leave out.
+
 ## Key decisions
 
 - **Ask who will connect.** "Does it need approval?" has no single answer. Gmail needs none for testers and weeks for the public. Every guide answers for you, for one customer and for the public.
@@ -63,7 +67,7 @@ Failed claims are shown as Uncertain with the reason. They are not hidden.
 
 ## Limitations
 
-- **Setup attempts are shallow.** The app tries the token URL with a made-up client, and three more checks were made against Google. No developer console was walked through and no OAuth app was registered.
+- **Only one full setup was attempted.** We registered a Raindrop.io app by following its guide and connected one account, its owner's. For the others, the app only tries the token URL with a made-up client, and three more checks were made against Google.
 - **The library was not made by the live pipeline.** It was researched and written with Claude Code, using the same schema and both checks.
 - **The quote check proves that text exists, not that it is true.** The second model call covers meaning, but can be wrong. Its strictness also varies between runs and models.
 - **A live guide usually takes one to three minutes** and stops at six. It is slower when Gemini is busy. In the seven tested apps with `gemini-3.5-flash-lite`, a full run used 53,000 to 509,000 input and 7,500 to 14,700 output tokens, roughly $0.03 to $0.16 at December 2026 prices.

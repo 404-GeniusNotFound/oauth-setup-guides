@@ -36,7 +36,8 @@ On December 24, 2026 the app's own check (`npm run probe`) sent a made-up client
 | Discord | 400, the client ID has the wrong format |
 | HubSpot | `invalid_request`, unknown auth code |
 | Calendly | `invalid_request`, missing `code_verifier`. This confirms that PKCE is required |
-| GitHub, Raindrop.io | No OAuth error came back, so it proves nothing and the guides do not say Tested |
+| Raindrop.io | HTTP 200, "client_id or client_secret is invalid" |
+| GitHub | No OAuth error came back, so it proves nothing and the guide does not say Tested |
 
 This shows that the addresses are live OAuth endpoints. It does not test a real app, a login or a review.
 
@@ -60,9 +61,28 @@ This shows that the addresses are live OAuth endpoints. It does not test a real 
 - Setup details first used one quote for the URLs, scopes and token lifetime together. Each now has its own evidence.
 - Requests to GitHub's OAuth endpoints were answered by the development sandbox's proxy, not by GitHub. They were thrown out, so GitHub has no "Tested" claims.
 
+## A real setup: Raindrop.io, December 25, 2026
+
+An OAuth app was registered by following the generated guide. Claude Code worked in the author's browser and ran the test. The author signed in, handled the client secret and approved the permission screen.
+
+| Guide or docs said | What happened |
+| --- | --- |
+| Console link, create an app | Right. The app was usable at once |
+| Nothing about terms | The API terms must be accepted first |
+| Configure a redirect URL | It does not save until Description and Site are filled in. Until then sign-in fails with "Incorrect redirect_uri" |
+| No scopes mentioned | The permission screen asks for full access to the account |
+| Docs: send the token request as JSON | A form-encoded request worked too |
+| Docs: a bad code returns 400 | It returned HTTP 200 with an `errorMessage` |
+| Access tokens last two weeks | Right: `expires_in` was 1209599 seconds |
+| Docs: 120 requests a minute | The API's `x-ratelimit-limit` header said 240 |
+
+Refreshing gave a new access token and the same refresh token, and the old access token still worked right after. Not tested: connecting someone else's account, or how the app behaves with many users.
+
+These results were added to the shipped guide by hand. The live pipeline cannot find them, because they are not in the docs.
+
 ## Who did the live-guide checks
 
-Claude Code compared each of the seven live guides below with the provider's public documentation. No developer console was opened, no OAuth app was registered and no provider was contacted. The guides were run again after each fix, so they show what the app can do on apps it was improved with. The first Dropbox, HubSpot and Airtable guides are the ones that show an unprepared result from a nearly final version.
+Claude Code compared each of the seven live guides below with the provider's public documentation. Apart from the Raindrop.io setup above, no developer console was opened and no OAuth app was registered. The guides were run again after each fix, so they show what the app can do on apps it was improved with. The first Dropbox, HubSpot and Airtable guides are the ones that show an unprepared result from a nearly final version.
 
 ## Live guide compared with the docs: Calendly, December 23, 2026
 
@@ -161,4 +181,4 @@ The scopes are right but marked Uncertain, because the quote given for them was 
 - What Google's security assessment costs, and the exact size of its user cap.
 - That GitHub never reviews OAuth apps. Its steps mention no review, but nothing says so outright.
 - Whether Plausible's Stats API needs a Business plan. The docs source suggests it; the pricing page was not read.
-- Anything visible only inside a signed-in developer console.
+- Anything visible only inside a signed-in developer console, except Raindrop.io's.

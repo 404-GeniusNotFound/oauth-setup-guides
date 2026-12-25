@@ -402,7 +402,8 @@ test("probe: an OAuth error proves the token URL, anything else proves nothing",
   assert.ok(readAnswer(400, '{"error":"invalid_request","error_description":"Missing required parameter: code_verifier."}').pkce);
   assert.ok(readAnswer(400, '{"client_id":["not snowflake"]}'));
   assert.doesNotMatch(readAnswer(400, '{"error":"invalid_grant","error_description":"Malformed. Trace ID: abc"}').said, /Trace/);
-  for (const [s, b] of [[404, '{"error":"Not Found"}'], [200, '{"error":"invalid_client"}'], [401, "<html>invalid_client</html>"], [500, '{"error":"invalid_client"}'], [400, "null"]]) assert.equal(readAnswer(s, b), null, b);
+  assert.equal(readAnswer(200, '{"result":false,"errorMessage":"client_id or client_secret is invalid"}').said, "client_id or client_secret is invalid");
+  for (const [s, b] of [[200, '{"errorMessage":"Oops"}'], [404, '{"error":"Not Found"}'], [200, '{"error":"invalid_client"}'], [401, "<html>invalid_client</html>"], [500, '{"error":"invalid_client"}'], [400, "null"]]) assert.equal(readAnswer(s, b), null, b);
 
   const g = (tokenUrl, evidence = src("x")) => ({ setup: { tokenUrl, endpointsEvidence: evidence } });
   const asked = [];
